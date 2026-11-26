@@ -115,9 +115,9 @@ function bars(items) {
 function tail(t, msg, typeId) {
   return '<div class="res-grid"><div class="block"><h3>Ваша опора</h3><p>' + t.strong + '</p></div><div class="block risk"><h3>Зона ризику</h3><p>' + t.risk + '</p></div></div>' +
     '<div class="reflect"><span class="k">?</span><div><b>Питання для роздумів</b><p>' + t.q + '</p></div></div>' +
-    '<div class="cta"><h3>Отримайте особистий розбір від Оксани</h3>' +
+    '<div class="cta"><h3>Отримайте персональний розбір від бізнес-коуча Оксани Винницької</h3>' +
     '<p>Натисніть кнопку: відкриється чат зі мною в Telegram, де вже буде готове повідомлення з вашим результатом. Надішліть його, і я відповім з розбором саме вашої ситуації і першими кроками.</p>' +
-    '<div class="cta-row"><a class="btn primary" id="tgBtn" href="' + tgLink(msg) + '" target="_blank" rel="noopener">Отримати розбір у Telegram</a>' +
+    '<div class="cta-row"><a class="btn primary" id="tgBtn" href="' + tgLink(msg) + '" target="_blank" rel="noopener">Отримати персональний розбір у Telegram</a>' +
     '<button type="button" class="btn" id="savePdf">Зберегти результат у PDF</button></div>' +
     '<p class="sub-cta">' + T.subCta + '</p></div>' +
     '<div class="nav"><button type="button" class="btn" data-go="' + (RES - 1) + '">← Змінити відповіді</button><span></span></div>';
