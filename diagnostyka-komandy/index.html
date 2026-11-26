@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Діагностика команди</title>
+<meta name="description" content="Тест для керівників: 12 тверджень про вашу команду, щоб побачити її рівень і головну зону росту.">
+<meta property="og:title" content="Діагностика команди · тест для керівників">
+<meta property="og:description" content="Тест для керівників: 12 тверджень про вашу команду, щоб побачити її рівень і головну зону росту.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ink: #0e0d0c; --sheet: #161412; --card: #1e1b18; --line: #2e2a26; --fg: #f3eee8; --muted: #a39a90;
+  --accent: #ff740a; --accent-soft: rgba(255,116,10,.14); --mgr: #8fb3d9; --ok: #7fbf8f; --risk: #f1b84b; --ceil: #ff5a3c;
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Golos Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { background: var(--ink); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; margin: 0; }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 56px; position: relative; }
+.glow { position: absolute; top: -120px; right: -60px; width: 420px; height: 420px; max-width: 70vw; border-radius: 50%; border: 1px solid rgba(255,116,10,.35); box-shadow: 0 0 80px rgba(255,116,10,.18), inset 0 0 60px rgba(255,116,10,.08); pointer-events: none; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); }
+.mono { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--accent); box-shadow: 0 0 18px rgba(255,116,10,.35); font-family: var(--f-display); font-weight: 800; font-size: 20px; color: var(--accent); flex: none; }
+.brand b { font-family: var(--f-display); font-weight: 700; font-size: 14px; display: block; line-height: 1.2; }
+.brand span span { font-size: 12.5px; color: var(--muted); }
+.save { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.save i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); display: inline-block; }
+.hero { margin-top: 40px; position: relative; }
+.hero h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(34px, 7vw, 68px); line-height: 1.02; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { max-width: 62ch; color: var(--muted); font-size: 17px; margin: 18px 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.meta span { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); }
+.meta span b { color: var(--accent); font-weight: 600; }
+.progress { margin-top: 32px; }
+.progress-row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); letter-spacing: .04em; }
+.bar { height: 4px; background: var(--line); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+.tabs { display: flex; gap: 6px; margin-top: 20px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.tab { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; background: var(--sheet); color: var(--muted); border: 1px solid var(--line); border-bottom: 2px solid transparent; border-radius: 10px 10px 0 0; padding: 10px 14px; font: 600 14px var(--f-body); cursor: pointer; }
+.tab .n { font-family: var(--f-display); font-weight: 700; font-size: 13px; color: var(--muted); }
+.tab .tick { width: 16px; height: 16px; border-radius: 50%; display: none; place-items: center; background: var(--accent); color: var(--ink); font-size: 11px; font-weight: 800; }
+.tab.done .tick { display: grid; }
+.tab[aria-selected="true"] { color: var(--fg); border-color: var(--accent); border-bottom-color: var(--accent); background: var(--card); }
+.tab[aria-selected="true"] .n { color: var(--accent); }
+.tab:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 0 14px 14px 14px; padding: clamp(18px, 4vw, 36px); }
+.step-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
+.step-num { font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 8vw, 64px); line-height: 1; background: linear-gradient(180deg, #ffb066, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.step-head h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(20px, 3.2vw, 28px); margin: 0; text-wrap: balance; min-width: 0; flex: 1 1 260px; }
+.step-intro { color: var(--muted); max-width: 66ch; margin: 14px 0 26px; }
+.qs { display: grid; gap: 14px; }
+.q { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; transition: border-color .2s; }
+.q.answered { border-color: rgba(255,116,10,.35); }
+.q.missing:not(.answered) { border-color: var(--ceil); box-shadow: 0 0 0 3px rgba(255,90,60,.25); animation: nudge .5s ease 2; }
+@keyframes nudge { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+.q-top { display: flex; gap: 12px; align-items: flex-start; }
+.q-idx { font-family: var(--f-display); font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 6px; padding: 3px 7px; flex: 0 0 auto; margin-top: 2px; }
+.q-text { font-weight: 600; font-size: 16.5px; margin: 0; min-width: 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+.opts.four { grid-template-columns: repeat(4, 1fr); }
+.opts legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.opt { position: relative; min-width: 0; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt label { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 12px 14px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); font-size: 14.5px; font-weight: 500; cursor: pointer; transition: all .15s; height: 100%; line-height: 1.45; }
+.opt label .k { flex: none; font-family: var(--f-display); font-weight: 700; font-size: 11px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; margin-top: 1px; }
+.opt input:hover + label { border-color: #4a433c; color: var(--fg); }
+.opt input:checked + label { border-color: var(--accent); background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.opt input:checked + label .k { background: var(--accent); border-color: var(--accent); color: #140b03; }
+.opt input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--f-body); padding: 13px 22px; border-radius: 10px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--fg); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #140b03; }
+.btn.primary:hover { background: #ff8a33; }
+.hint { font-size: 13.5px; color: var(--muted); }
+.res-eyebrow { font-size: 13px; color: var(--accent); font-weight: 600; letter-spacing: .03em; }
+.res-title { font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 4.4vw, 40px); line-height: 1.1; margin: 8px 0 14px; text-wrap: balance; }
+.res-lead { font-size: 17px; max-width: 64ch; margin: 0; }
+.map { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.map h3, .block h3 { font-family: var(--f-display); font-weight: 700; font-size: 16px; margin: 0 0 14px; }
+.axis { display: flex; justify-content: space-between; font-family: var(--f-display); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.axis .m { color: var(--mgr); } .axis .l { color: var(--accent); }
+.scale-line { position: relative; height: 12px; border-radius: 6px; margin: 10px 0 8px; background: linear-gradient(90deg, rgba(143,179,217,.35), rgba(255,116,10,.45)); }
+.scale-line .cut { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--line); }
+.scale-line .dot { position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid var(--fg); box-shadow: 0 0 16px rgba(255,116,10,.5); transform: translate(-50%,-50%); transition: left .8s cubic-bezier(.2,.8,.2,1); }
+.zones4 { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 12px; color: var(--muted); }
+.zones4 span { text-align: center; padding: 0 4px; }
+.zones4 span.on { color: var(--fg); font-weight: 600; }
+.zrow { display: grid; grid-template-columns: 210px 1fr 54px; gap: 10px; align-items: center; padding: 8px 0; }
+.zrow .zn { font-weight: 600; font-size: 14.5px; }
+.zrow.low .zn { color: var(--accent); }
+.track { position: relative; height: 12px; border-radius: 6px; background: rgba(143,179,217,.18); overflow: hidden; }
+.track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--accent); width: 0; transition: width .6s ease; }
+.zrow .sc { font-variant-numeric: tabular-nums; text-align: right; font-weight: 700; font-size: 14px; }
+.zrow .sc small { color: var(--muted); font-weight: 500; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+.legend .l2::before { background: var(--accent); }
+.growth { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.growth b { color: var(--accent); }
+.res-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.block { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+.block p { margin: 0; color: var(--fg); }
+.block.risk h3 { color: var(--risk); }
+.reflect { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.reflect .k { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #140b03; font-family: var(--f-display); font-weight: 800; font-size: 18px; }
+.reflect b { display: block; margin-bottom: 4px; font-family: var(--f-display); font-size: 14px; font-weight: 700; }
+.reflect p { margin: 0; font-size: 17px; }
+.cta { margin-top: 28px; border-radius: 14px; padding: clamp(20px, 4vw, 32px); border: 1px solid rgba(255,116,10,.45); background: radial-gradient(120% 140% at 100% 0%, rgba(255,116,10,.2), transparent 55%), var(--card); }
+.cta h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(19px, 3vw, 24px); margin: 0 0 10px; text-wrap: balance; }
+.cta p { margin: 0 0 18px; color: var(--muted); max-width: 60ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.sub-cta { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+.sub-cta b { color: var(--fg); font-weight: 600; }
+.sub-cta a { color: var(--accent); }
+.empty .missing { margin: 14px 0 0; padding-left: 18px; color: var(--muted); }
+footer.foot { margin-top: 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 18px; }
+footer.foot a { color: var(--muted); }
+.linkbtn { background: none; border: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
+@media (max-width: 720px) {
+  .opts, .opts.four { grid-template-columns: 1fr; }
+  .opts.four { grid-template-columns: 1fr 1fr; }
+  .res-grid { grid-template-columns: 1fr; }
+  .zrow { grid-template-columns: 1fr 54px; }
+  .zrow .zn { grid-column: 1 / -1; }
+  .zones4 { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media print {
+  body { background: #fff; color: #111; }
+  .glow, .tabs, .progress, .nav, .cta-row, .foot .linkbtn, .save, .hero .meta { display: none !important; }
+  .panel, .block, .reflect, .map, .cta, .q { background: #fff !important; border-color: #ddd !important; color: #111; }
+  .res-lead, .block p, .reflect p { color: #111; }
+  .panel[hidden] { display: none !important; }
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="glow" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="https://vynnytska.com" target="_blank" rel="noopener">
+      <span class="mono" aria-hidden="true">V</span>
+      <span><b>Оксана Винницька</b><span>Територія Лідерства</span></span>
+    </a>
+    <div class="save"><i></i><span>Відповіді зберігаються автоматично</span></div>
+  </header>
+  <section class="hero">
+    <h1>Діагностика <em>команди</em></h1>
+    <p class="lead">12 тверджень про вашу команду. Ви побачите, на якому рівні вона зараз — від групи людей до команди результату — і який із чотирьох вимірів стримує її найбільше: ціль, відповідальність, довіра чи самостійність. Оцінюйте чесно, як є сьогодні.</p>
+    <div class="meta"><span><b>12</b> тверджень</span><span><b>3</b> хвилини</span><span><b>4</b> виміри</span><span>Результат одразу на сторінці</span></div>
+  </section>
+  <div class="progress" aria-live="polite">
+    <div class="progress-row"><span>Прогрес</span><span id="progText">0 з 12</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Кроки тесту" id="tabs"></nav>
+  <main id="panels"></main>
+  <footer class="foot">
+    <span>Оксана Винницька · бізнес-коуч ICF · 120+ компаній · 5000+ учасників</span>
+    <button class="linkbtn" id="resetBtn" type="button">Почати тест заново</button>
+  </footer>
+</div>
+<script>
+window.TEST = {"mode":"scale","key":"diagnostyka-komandy-v1","name":"Діагностика команди","pixelName":"Diagnostyka komandy","subCta":"Перейти від розуміння до дій можна на курсі <b>«Лідерство та команда»</b>: делегування, відповідальність і мотивація на прикладі вашої реальної команди. Питайте умови в Telegram.","scale":[[3,"Так, повністю"],[2,"Скоріше так"],[1,"Скоріше ні"],[0,"Ні"]],"axis":["Група людей","Команда результату"],"levels":[{"id":"group","max":12,"name":"Група людей","lead":"Поки що це група людей, яких об'єднують посада і зарплата, а не спільна ціль. Більшість рішень, контролю і енергії тримається на вас. Добра новина: саме на цьому рівні зміни дають найшвидший результат, і перші кроки помітні вже за місяць.","strong":"Ви бачите проблему і готові з нею працювати, інакше не проходили б цей тест.","risk":"Вигорання керівника, плинність кадрів і бізнес, який не може рости без вашої участі в кожній дрібниці.","q":"Що об'єднує моїх людей, окрім зарплати, і що я готовий(-а) змінити першим?"},{"id":"forming","max":20,"name":"Команда, що формується","lead":"У вас уже є основа: люди працюють разом, частина процесів налагоджена. Але команда ще нестабільна: результат залежить від настрою, окремих «зірок» і вашої присутності. Саме зараз вирішується, стане вона командою чи залишиться групою.","strong":"Є ядро людей, на яких можна спиратися, і окремі налагоджені процеси.","risk":"Під тиском команда повертається до старих звичок, а відповідальність знову стікається до вас.","q":"На кого з команди я можу спертися вже зараз, і чи знає ця людина про це?"},{"id":"working","max":28,"name":"Робоча команда","lead":"У вас сильна робоча команда: люди розуміють цілі, беруть відповідальність і досягають результату. Наступний рівень — команда, яка розвивається сама: пропонує ідеї, вирощує лідерів і тримає результат без вас.","strong":"Стабільний результат, зрозумілі ролі і довіра.","risk":"Застій: команда працює добре, але без нових цілей сильні люди почнуть нудьгувати.","q":"Яку амбітну ціль я можу дати команді, щоб вона вийшла на новий рівень?"},{"id":"result","max":36,"name":"Команда результату","lead":"Вітаю: у вас команда, про яку мріє більшість керівників. Цілі зрозумілі, відповідальність розподілена, люди довіряють одне одному і тримають результат без вашого контролю. Ваше завдання тепер — масштаб і вирощування нових лідерів.","strong":"Самостійність, довіра, ініціатива і стабільний результат.","risk":"Залежність від кількох ключових людей і самозаспокоєння.","q":"Хто в моїй команді готовий стати лідером наступного рівня, і що я роблю, щоб його виростити?"}],"dims":[{"id":"goal","tab":"Ціль","title":"Ціль і пріоритети","intro":"Чи знає команда, куди ви рухаєтесь і що зараз головне. Оцінюйте команду такою, якою вона є сьогодні, а не якою мала б бути.","low":"Команда працює, але не бачить, куди. Звідси зайнятість без результату і постійні питання «а що зараз важливіше?». Почніть із 3 цілей на квартал, які знає кожен, і повертайтеся до них щотижня.","qs":["Кожен у команді може назвати 3 головні цілі на цей квартал.","Коли пріоритети конфліктують, люди знають, що важливіше, без вашого втручання.","Команда розуміє, як її робота впливає на результат бізнесу."]},{"id":"roles","tab":"Відповідальність","title":"Ролі і відповідальність","intro":"Чи зрозуміло, хто за що відповідає і хто ухвалює рішення.","low":"Відповідальність розмита: задачі «висять», рішення стікаються до вас, а при помилках шукають винних. Пропишіть зони відповідальності й повноваження: хто що вирішує без вас.","qs":["У кожної задачі є один конкретний відповідальний, а не «всі».","Люди ухвалюють рішення у своїй зоні, не чекаючи вашого погодження.","Коли щось іде не так, команда шукає рішення, а не винних."]},{"id":"trust","tab":"Довіра","title":"Довіра і комунікація","intro":"Чи безпечно в команді говорити про проблеми і чи підтримують люди одне одного.","low":"У команді бракує безпеки: проблеми приховують, конфлікти тліють, кожен сам за себе. Почніть із себе: визнайте власну помилку перед командою і подякуйте тому, хто першим скаже про проблему.","qs":["Співробітники відкрито кажуть вам про проблеми і помилки, не боячись наслідків.","Конфлікти в команді обговорюються відкрито і вирішуються, а не замовчуються.","Люди допомагають одне одному, навіть якщо це не їхня задача."]},{"id":"result","tab":"Самостійність","title":"Результат і самостійність","intro":"Чи тримається результат на команді, чи лише на вас.","low":"Результат тримається на вас: без вашого контролю темп падає, ініціативи мало, сильні люди шукають, де рости. Тут допоможуть система мотивації і делегування результату, а не окремих задач.","qs":["Команда виконує план, навіть коли вас немає поруч.","Люди самі пропонують, як покращити роботу.","Сильні співробітники залишаються з вами і ростуть, а не йдуть."]}]};
+</script>
+<script>
+var CONFIG = {
+  TELEGRAM_PERSONAL: "oksanavynnytska",
+  META_PIXEL_ID: "892749903784140"
+};
+var T = window.TEST;
+var LET = ["А", "Б", "В", "Г"];
+var DIMS = T.dims;
+var TOTAL = DIMS.reduce(function (s, d) { return s + d.qs.length; }, 0);
+var RES = DIMS.length;
+var state = { answers: {}, tab: 0, leadSent: false };
+try { var s0 = JSON.parse(localStorage.getItem(T.key)); if (s0 && s0.answers) state = s0; } catch (e) {}
+function persist() { try { localStorage.setItem(T.key, JSON.stringify(state)); } catch (e) {} }
+function qid(d, i) { return d + "_" + i; }
+function answeredCount() { return Object.keys(state.answers).length; }
+function dimDone(d) { return d.qs.every(function (_, i) { return state.answers[qid(d.id, i)] !== undefined; }); }
+function optsOf(item) { return T.mode === "scale" ? T.scale : item.o; }
+function qText(item) { return T.mode === "scale" ? item : item.q; }
+
+var tabsEl = document.getElementById("tabs"), panelsEl = document.getElementById("panels");
+var steps = DIMS.map(function (d) { return d.tab; }).concat(["Результат"]);
+tabsEl.innerHTML = steps.map(function (t, i) {
+  return '<button type="button" class="tab" id="tab-' + i + '" role="tab" aria-controls="panel-' + i + '" aria-selected="false"><span class="n">0' + (i + 1) + '</span><span>' + t + '</span><span class="tick" aria-hidden="true">✓</span></button>';
+}).join("");
+
+var html = "", n = 0;
+DIMS.forEach(function (d, di) {
+  html += '<section class="panel" id="panel-' + di + '" role="tabpanel" aria-labelledby="tab-' + di + '" hidden><div class="step-head"><span class="step-num">0' + (di + 1) + '</span><h2>' + d.title + '</h2></div><p class="step-intro">' + d.intro + '</p><div class="qs">';
+  d.qs.forEach(function (item, i) {
+    n++; var id = qid(d.id, i), num = (n < 10 ? "0" : "") + n, opts = optsOf(item);
+    html += '<div class="q" id="card-' + id + '"><div class="q-top"><span class="q-idx">' + num + '</span><p class="q-text" id="lbl-' + id + '">' + qText(item) + '</p></div><fieldset class="opts' + (T.mode === "scale" ? " four" : "") + '" aria-labelledby="lbl-' + id + '"><legend>' + qText(item) + '</legend>' +
+      opts.map(function (o, k) {
+        return '<div class="opt"><input type="radio" name="' + id + '" id="' + id + '_o' + k + '" value="' + k + '"><label for="' + id + '_o' + k + '"><span class="k">' + LET[k] + '</span><span>' + o[1] + '</span></label></div>';
+      }).join("") + '</fieldset></div>';
+  });
+  var next = di < DIMS.length - 1 ? "Далі: " + DIMS[di + 1].tab + " →" : "Побачити результат →";
+  html += '</div><div class="nav">' + (di ? '<button type="button" class="btn" data-go="' + (di - 1) + '">← Назад</button>' : '<span></span>') + '<span class="hint" id="hint-' + di + '"></span><button type="button" class="btn primary" data-go="' + (di + 1) + '" data-check="' + di + '">' + next + '</button></div></section>';
+});
+html += '<section class="panel" id="panel-' + RES + '" role="tabpanel" aria-labelledby="tab-' + RES + '" hidden></section>';
+panelsEl.innerHTML = html;
+var resPanel = document.getElementById("panel-" + RES);
+
+Object.keys(state.answers).forEach(function (id) { var el = document.getElementById(id + "_o" + state.answers[id]); if (el) el.checked = true; });
+
+panelsEl.addEventListener("change", function (e) {
+  if (e.target.type !== "radio") return;
+  state.answers[e.target.name] = +e.target.value; persist(); refresh();
+});
+panelsEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-go]"); if (!b) return;
+  var chk = b.getAttribute("data-check");
+  if (chk !== null) {
+    var d = DIMS[+chk];
+    var miss = d.qs.map(function (_, i) { return qid(d.id, i); }).filter(function (id) { return state.answers[id] === undefined; });
+    if (miss.length) {
+      miss.forEach(function (id) { var c = document.getElementById("card-" + id); c.classList.remove("missing"); void c.offsetWidth; c.classList.add("missing"); });
+      document.getElementById("card-" + miss[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+  }
+  go(+b.getAttribute("data-go"));
+});
+tabsEl.addEventListener("click", function (e) { var t = e.target.closest(".tab"); if (t) go(+t.id.split("-")[1]); });
+
+function go(i) {
+  state.tab = i; persist();
+  steps.forEach(function (_, k) {
+    document.getElementById("panel-" + k).hidden = k !== i;
+    document.getElementById("tab-" + k).setAttribute("aria-selected", k === i ? "true" : "false");
+  });
+  if (i === RES) renderResult();
+  var top = tabsEl.getBoundingClientRect().top + window.scrollY - 16;
+  if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
+}
+function refresh() {
+  var c = answeredCount();
+  document.getElementById("progText").textContent = c + " з " + TOTAL;
+  document.getElementById("progBar").style.width = (c / TOTAL * 100) + "%";
+  DIMS.forEach(function (d, di) {
+    var left = d.qs.filter(function (_, i) { return state.answers[qid(d.id, i)] === undefined; }).length;
+    d.qs.forEach(function (_, i) { document.getElementById("card-" + qid(d.id, i)).classList.toggle("answered", state.answers[qid(d.id, i)] !== undefined); });
+    document.getElementById("hint-" + di).textContent = left ? "Залишилось питань у цьому кроці: " + left : "Крок завершено";
+    document.getElementById("tab-" + di).classList.toggle("done", !left);
+  });
+  document.getElementById("tab-" + RES).classList.toggle("done", c === TOTAL);
+}
+
+/* ---------- scoring ---------- */
+function computeStyle() {
+  var per = {};
+  T.styles.forEach(function (s) { per[s.id] = 0; });
+  DIMS.forEach(function (d) { d.qs.forEach(function (item, i) { var a = state.answers[qid(d.id, i)]; if (a !== undefined) per[item.o[a][0]]++; }); });
+  var sorted = T.styles.slice().sort(function (a, b) { return per[b.id] - per[a.id]; });
+  return { per: per, top: sorted[0], second: sorted[1] };
+}
+function computeScale() {
+  var per = {}, total = 0;
+  DIMS.forEach(function (d) {
+    per[d.id] = 0;
+    d.qs.forEach(function (_, i) { var a = state.answers[qid(d.id, i)]; if (a !== undefined) { per[d.id] += T.scale[a][0]; total += T.scale[a][0]; } });
+  });
+  var max = TOTAL * 3;
+  var level = T.levels.filter(function (l) { return total <= l.max; })[0];
+  var minV = Math.min.apply(null, DIMS.map(function (d) { return per[d.id]; }));
+  var low = DIMS.filter(function (d) { return per[d.id] === minV; })[0];
+  return { per: per, total: total, max: max, level: level, low: low, minV: minV };
+}
+
+function tgLink(msg) { return "https://t.me/" + CONFIG.TELEGRAM_PERSONAL.replace(/^@/, "") + "?text=" + encodeURIComponent(msg); }
+
+function bars(items) {
+  return items.map(function (x) {
+    return '<div class="zrow' + (x.hl ? ' low' : '') + '"><span class="zn">' + x.name + '</span><span class="track"><i data-w="' + (x.v / x.max * 100) + '"></i></span><span class="sc">' + x.v + '<small>/' + x.max + '</small></span></div>';
+  }).join("");
+}
+function tail(t, msg, typeId) {
+  return '<div class="res-grid"><div class="block"><h3>Ваша опора</h3><p>' + t.strong + '</p></div><div class="block risk"><h3>Зона ризику</h3><p>' + t.risk + '</p></div></div>' +
+    '<div class="reflect"><span class="k">?</span><div><b>Питання для роздумів</b><p>' + t.q + '</p></div></div>' +
+    '<div class="cta"><h3>Отримайте особистий розбір від Оксани</h3>' +
+    '<p>Натисніть кнопку: відкриється чат зі мною в Telegram, де вже буде готове повідомлення з вашим результатом. Надішліть його, і я відповім з розбором саме вашої ситуації і першими кроками.</p>' +
+    '<div class="cta-row"><a class="btn primary" id="tgBtn" href="' + tgLink(msg) + '" target="_blank" rel="noopener">Отримати розбір у Telegram</a>' +
+    '<button type="button" class="btn" id="savePdf">Зберегти результат у PDF</button></div>' +
+    '<p class="sub-cta">' + T.subCta + '</p></div>' +
+    '<div class="nav"><button type="button" class="btn" data-go="' + (RES - 1) + '">← Змінити відповіді</button><span></span></div>';
+}
+
+function renderResult() {
+  var c = answeredCount();
+  if (c < TOTAL) {
+    var miss = DIMS.filter(function (d) { return !dimDone(d); });
+    resPanel.innerHTML = '<div class="empty"><div class="step-head"><span class="step-num">0' + (RES + 1) + '</span><h2>Результат з\'явиться тут</h2></div><p class="step-intro" style="margin-bottom:0">Відповіли на ' + c + ' з ' + TOTAL + '. Залишились кроки:</p><ul class="missing">' +
+      miss.map(function (d) { return '<li>' + d.title + '</li>'; }).join("") + '</ul><div class="nav"><span></span><button type="button" class="btn primary" data-go="' + DIMS.indexOf(miss[0]) + '">Продовжити тест →</button></div></div>';
+    return;
+  }
+  var h, msg, typeId, dotLeft;
+  if (T.mode === "style") {
+    var r = computeStyle(), t = r.top, mx = r.per[t.id];
+    typeId = t.id;
+    var flex = mx >= 8 ? '<b>Ваш стиль дуже виражений.</b> Ви керуєте майже всіма людьми і в усіх ситуаціях однаково. Найефективніші керівники змінюють стиль залежно від людини і ситуації: новачку потрібен один підхід, досвідченому профі — зовсім інший.'
+      : mx <= 5 ? '<b>У вас гнучкий стиль.</b> Ви використовуєте різні підходи залежно від ситуації, і це ознака зрілого керівника. Важливо, щоб гнучкість була свідомою, а не залежала від настрою.'
+      : '<b>Додатковий стиль: ' + r.second.short + '.</b> Основа у вас одна, але ви вмієте перемикатися. Наступний крок — свідомо обирати стиль під людину і ситуацію.';
+    h = '<div class="res-eyebrow">Ваш домінуючий стиль управління</div><div class="res-title">' + t.name + '</div><p class="res-lead">' + t.lead + '</p>' +
+      '<div class="map"><h3>Профіль стилів</h3>' + bars(T.styles.map(function (s) { return { name: s.short, v: r.per[s.id], max: TOTAL, hl: s === t }; })) +
+      '<p class="growth">' + flex + '</p><p class="growth"><b>Коли ваш стиль працює:</b> ' + t.when + '</p></div>';
+    msg = "Оксано, добрий день! Пройшов(ла) тест «" + T.name + "».\nМій стиль: " + t.name + ".\nПрофіль: " + T.styles.map(function (s) { return s.short + " " + r.per[s.id] + "/" + TOTAL; }).join(", ") + ".\nХочу отримати розбір.";
+    h += tail(t, msg, typeId);
+  } else {
+    var r2 = computeScale(), L = r2.level, li = T.levels.indexOf(L);
+    typeId = L.id;
+    var dimMax = function (d) { return d.qs.length * 3; };
+    h = '<div class="res-eyebrow">Рівень вашої команди</div><div class="res-title">' + L.name + '</div><p class="res-lead">' + L.lead + '</p>' +
+      '<div class="map"><h3>Де ваша команда зараз</h3><div class="axis"><span class="m">' + T.axis[0] + '</span><span class="l">' + T.axis[1] + '</span></div>' +
+      '<div class="scale-line">' + T.levels.slice(0, -1).map(function (x) { return '<span class="cut" style="left:' + (x.max / r2.max * 100) + '%"></span>'; }).join("") + '<span class="dot" id="dot" style="left:50%"></span></div>' +
+      '<div class="zones4">' + T.levels.map(function (x, k) { return '<span' + (k === li ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("") + '</div>' +
+      '<p class="growth" style="margin-top:16px">Загальний бал команди: <b>' + r2.total + ' з ' + r2.max + '</b>.</p></div>' +
+      '<div class="map"><h3>Профіль команди</h3>' + bars(DIMS.map(function (d) { return { name: d.title, v: r2.per[d.id], max: dimMax(d), hl: d === r2.low && r2.minV < dimMax(d) * 0.75 }; })) +
+      '<div class="legend"><span class="l2">сила команди у вимірі</span></div>' +
+      '<p class="growth">' + (r2.minV >= dimMax(r2.low) * 0.75 ? 'Усі виміри команди розвинені рівномірно. Ваш наступний рівень: масштаб і вирощування нових лідерів.' : '<b>Головна зона росту: ' + r2.low.title + '.</b> ' + r2.low.low) + '</p></div>';
+    dotLeft = 3 + r2.total / r2.max * 94;
+    msg = "Оксано, добрий день! Пройшов(ла) тест «" + T.name + "».\nРівень команди: " + L.name + " (" + r2.total + "/" + r2.max + ").\nПрофіль: " + DIMS.map(function (d) { return d.title + " " + r2.per[d.id] + "/" + dimMax(d); }).join(", ") + ".\nХочу отримати розбір.";
+    h += tail(L, msg, typeId);
+  }
+  resPanel.innerHTML = h;
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    var dot = document.getElementById("dot"); if (dot) dot.style.left = dotLeft + "%";
+    resPanel.querySelectorAll(".track i").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+  }); });
+  var pdf = document.getElementById("savePdf");
+  if (window.self !== window.top) pdf.hidden = true;
+  else pdf.addEventListener("click", function () { window.print(); });
+  if (!state.leadSent && window.fbq) {
+    try { window.fbq("track", "Lead", { content_name: T.pixelName, content_category: typeId }); state.leadSent = true; persist(); } catch (e) {}
+  }
+  document.getElementById("tgBtn").addEventListener("click", function () { try { window.fbq && window.fbq("trackCustom", T.pixelName.replace(/\s/g, "") + "TelegramClick", { type: typeId }); } catch (e) {} });
+}
+
+var resetBtn = document.getElementById("resetBtn"), armed = false, armTimer;
+resetBtn.addEventListener("click", function () {
+  if (!armed) { armed = true; resetBtn.textContent = "Натисніть ще раз, щоб стерти відповіді"; clearTimeout(armTimer); armTimer = setTimeout(function () { armed = false; resetBtn.textContent = "Почати тест заново"; }, 4000); return; }
+  armed = false; resetBtn.textContent = "Почати тест заново";
+  state = { answers: {}, tab: 0, leadSent: false }; persist();
+  document.querySelectorAll(".opts input").forEach(function (i) { i.checked = false; });
+  refresh(); go(0);
+});
+
+(function () {
+  if (window.self !== window.top || !CONFIG.META_PIXEL_ID) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq("init", CONFIG.META_PIXEL_ID); fbq("track", "PageView");
+})();
+
+refresh();
+go(state.tab || 0);
+window.scrollTo(0, 0);
+
+</script>
+</body>
+</html>
