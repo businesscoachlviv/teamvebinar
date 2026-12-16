@@ -7,362 +7,418 @@
 <meta name="description" content="Онлайн-курс «Лідерство та команда» для власників і керівників: 6 модулів, 2 місяці, щовівторка новий модуль у Zoom. Старт 12 січня 2027.">
 <meta property="og:title" content="Лідерство та команда — старт 12 січня 2027">
 <meta property="og:description" content="Для власників і керівників, які хочуть, щоб команда брала відповідальність і давала результат без постійного контролю. 6 модулів у Zoom.">
-<meta property="og:image" content="img/oksana-hero.webp">
+<meta property="og:image" content="img/oksana-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet">
 <style>
-:root { --o: #FE730A; --bg: #000; --bg2: #0B0B0B; --line: #2E2E2E; --muted: #CFCFCF; --soft: #D9D9D9; }
+:root {
+  --o: #FF740A; --o2: #FF8A33; --ink: #0A0A0A; --card: #161616; --cream: #F7F2EC; --line-d: #262626; --line-l: #E6DED3;
+  --fd: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --fb: "DM Sans", Inter, system-ui, -apple-system, sans-serif;
+}
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
-img { max-width: 100%; }
-a { color: var(--o); } a:hover { color: #FF9A4D; }
-.wrap { max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
-.band { background: var(--bg2); border-top: 1px solid #222; border-bottom: 1px solid #222; }
-.sec { padding-top: 80px; padding-bottom: 80px; display: flex; flex-direction: column; gap: 32px; }
-.ey { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 6px; color: var(--o); }
-h1, h2, h3 { font-family: 'Oswald', sans-serif; font-weight: 700; margin: 0; }
-h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.05; text-transform: uppercase; }
-h2 span, h1 span { color: var(--o); }
-.lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--soft); max-width: 820px; }
-.btn { display: inline-block; text-align: center; text-decoration: none; font-family: 'Oswald', sans-serif; letter-spacing: 2px; transition: transform .15s ease; }
-.btn:hover { transform: translateY(-2px); }
-.btn.fill { background: var(--o); color: #000; font-weight: 700; font-size: 19px; padding: 18px 30px; }
-.btn.fill:hover { color: #000; background: #FF8A33; }
-.btn.line { border: 2px solid var(--o); color: #fff; font-weight: 600; font-size: 17px; padding: 16px 26px; }
-.btn.line:hover { color: #fff; }
-.btns { display: flex; flex-wrap: wrap; gap: 14px; }
-.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.card { border: 1px solid var(--line); background: var(--bg2); padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.card .bar { width: 28px; height: 4px; background: var(--o); }
-.card .t { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.2; letter-spacing: 1px; text-transform: uppercase; }
-.card .d { font-size: 16px; line-height: 1.5; color: var(--muted); }
-.num { font-family: 'Oswald', sans-serif; font-weight: 700; color: var(--o); line-height: 1; }
-.dot { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; color: #E6E6E6; }
-.dot::before { content: ""; width: 9px; height: 9px; background: var(--o); flex: 0 0 9px; margin-top: 8px; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--ink); color: #fff; font-family: var(--fb); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+section { padding: 104px 0; }
+.dark { background: var(--ink); color: #fff; }
+.cream { background: var(--cream); color: var(--ink); }
+.white { background: #fff; color: var(--ink); }
+h1, h2, h3 { font-family: var(--fd); font-weight: 400; margin: 0; letter-spacing: -.01em; }
+h1 em, h2 em, h3 em { font-style: italic; color: var(--o); }
+h2 { font-size: clamp(38px, 5vw, 60px); line-height: 1.05; text-wrap: balance; }
+.kick { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--o); }
+.muted { color: #A8A29C; }
+.cream .muted, .white .muted { color: #6B635B; }
+.center { text-align: center; }
+.head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; max-width: 820px; }
+.head.center { margin-left: auto; margin-right: auto; align-items: center; }
+.head p { margin: 0; font-size: 18px; }
 
-/* header + hero */
-header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
-header.top img { width: 200px; height: auto; display: block; }
-.badge { border: 2px solid var(--o); padding: 8px 16px; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: 4px; color: var(--o); }
-.hero { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-top: 24px; padding-bottom: 72px; }
-.hero .txt { flex: 1 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.hero h1 { font-size: clamp(54px, 8vw, 104px); line-height: .95; text-transform: uppercase; }
-.hero p { margin: 0; font-size: 21px; line-height: 1.55; color: #E0E0E0; max-width: 580px; }
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 640px; }
-.fact { border: 1px solid #333; padding: 14px 14px; }
-.fact b { display: block; font-family: 'Oswald', sans-serif; font-size: 24px; line-height: 1.1; }
-.fact.on { background: var(--o); color: #000; border-color: var(--o); }
-.fact span { font-size: 13.5px; color: #BFBFBF; }
-.fact.on span { color: #000; font-weight: 600; }
-.hero .pic { flex: 1 1 360px; min-width: 0; position: relative; display: flex; justify-content: center; background: radial-gradient(closest-side, rgba(254,115,10,.30) 0%, rgba(254,115,10,.07) 55%, rgba(0,0,0,0) 100%); }
-.hero .pic img { width: 100%; max-width: 440px; height: auto; display: block; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
-.hero .tag { position: absolute; left: 0; bottom: 40px; background: #000; border: 2px solid var(--o); padding: 12px 18px; font-family: 'Oswald', sans-serif; }
-.hero .tag small { display: block; font-size: 13px; letter-spacing: 4px; color: var(--o); font-weight: 600; }
-.hero .tag b { font-size: 24px; letter-spacing: 1px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 15px var(--fb); padding: 14px 22px; border-radius: 8px; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.o { background: var(--o); color: #120700; }
+.btn.o:hover { background: var(--o2); }
+.btn.ghost { border-color: #3A3A3A; color: #fff; background: transparent; }
+.btn.ghost:hover { border-color: var(--o); }
+.btn.big { font-size: 16.5px; padding: 17px 28px; }
+.pill { display: inline-block; background: var(--o); color: #120700; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 8px; }
+.chip { display: inline-block; font-size: 13px; padding: 6px 12px; border-radius: 999px; background: #F1EBE3; color: #2A2622; }
 
-/* problem */
-.two { display: flex; flex-wrap: wrap; gap: 48px; }
-.two > div { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.quote { border-left: 3px solid var(--o); padding-left: 28px; }
-.quote .big { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.1; color: var(--o); text-transform: uppercase; }
+/* header */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(10,10,10,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #1C1C1C; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+.top img { height: 40px; width: auto; }
+.top nav { display: flex; gap: 26px; font-size: 14.5px; }
+.top nav a { text-decoration: none; color: #D8D2CB; }
+.top nav a:hover { color: #fff; }
+.top .btn { padding: 11px 18px; font-size: 14px; }
 
-/* before / after */
-.ba { display: grid; grid-template-columns: 1fr 56px 1fr; border: 1px solid var(--line); }
-.ba > div { padding: 18px 22px; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.45; display: flex; align-items: center; }
-.ba .h { font-family: 'Oswald', sans-serif; font-weight: 600; letter-spacing: 4px; font-size: 15px; }
-.ba .was { color: #A6A6A6; }
-.ba .arr { justify-content: center; color: var(--o); font-size: 22px; font-weight: 700; padding: 0; }
-.ba .now { color: #fff; font-weight: 600; background: rgba(254,115,10,.08); }
-.ba .h.now { color: var(--o); }
-.ba > div:nth-last-child(-n+3) { border-bottom: 0; }
+/* hero */
+.hero { padding: 56px 0 96px; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; align-items: center; }
+.hero .meta { margin-top: 14px; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: #BDB6AE; }
+.hero h1 { font-size: clamp(56px, 8.4vw, 104px); line-height: .98; margin: 22px 0 26px; }
+.hero .lead { font-size: 19px; color: #D8D2CB; max-width: 560px; margin: 0; }
+.dash { list-style: none; padding: 0; margin: 26px 0 32px; display: grid; gap: 12px; max-width: 560px; }
+.dash li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: #D8D2CB; }
+.dash li::before { content: ""; height: 2px; background: var(--o); margin-top: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.photo { position: relative; border-radius: 16px; overflow: hidden; background: #111; aspect-ratio: 4 / 5; box-shadow: 0 30px 80px rgba(255,116,10,.18); }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+.photo .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 22px; background: linear-gradient(to top, rgba(10,10,10,.95), rgba(10,10,10,0)); text-align: center; }
+.photo .cap small { display: block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #CFC8C0; }
+.photo .cap b { display: block; font-family: var(--fd); font-weight: 400; font-size: 30px; color: var(--o); margin: 4px 0 2px; }
+.photo .cap span { font-size: 13px; color: #CFC8C0; }
 
-/* modules */
-.mods { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-.mod { border: 1px solid var(--line); background: #000; padding: 26px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.mod .mh { display: flex; gap: 16px; align-items: baseline; }
-.mod .mh .num { font-size: 52px; }
-.mod .mh small { display: block; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 4px; color: var(--o); }
-.mod .mh h3 { font-size: 25px; line-height: 1.15; letter-spacing: .5px; text-transform: uppercase; }
-.mod .dot { font-size: 15.5px; color: var(--soft); }
-.mod .dot::before { width: 7px; height: 7px; flex-basis: 7px; }
-.mod .res { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; line-height: 1.5; }
-.mod .res b { color: var(--o); }
+/* pains */
+.pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.pain { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 22px 0; border-top: 1px solid var(--line-l); font-size: 15.5px; }
+.pain b { color: var(--o); font-weight: 600; font-size: 13px; padding-top: 2px; }
+.concl { margin: 44px 0 0; font-family: var(--fd); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.25; max-width: 900px; }
+.concl em { color: var(--o); }
 
-/* results */
-.results { display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.results .dot { font-size: 18px; }
-.results .dot::before { content: "✓"; width: 26px; height: 26px; flex: 0 0 26px; margin-top: 0; background: var(--o); color: #000; font-weight: 800; font-size: 15px; display: grid; place-items: center; }
+/* change cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cardd { background: var(--card); border: 1px solid var(--line-d); border-top: 2px solid var(--o); border-radius: 14px; padding: 26px 28px; display: grid; grid-template-columns: 70px 1fr; gap: 18px; align-items: start; }
+.cardd .n { font-family: var(--fd); font-size: 54px; line-height: 1; color: var(--o); }
+.cardd h3 { font-size: 27px; line-height: 1.15; }
+.cardd .was { margin: 8px 0 0; font-size: 14.5px; color: #8E8781; text-decoration: line-through; text-decoration-color: rgba(255,116,10,.6); }
+.cardd p { margin: 6px 0 0; font-size: 15px; color: #CFC8C0; }
 
-/* offer / timer */
-.offer { background: #140A02; border-top: 3px solid var(--o); border-bottom: 3px solid var(--o); }
-.offer .in { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
-.offer .in > div { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.timer div { background: #000; border: 1px solid #4A2A10; padding: 16px 8px; text-align: center; }
-.timer b { display: block; font-family: 'Oswald', sans-serif; font-size: clamp(36px, 6vw, 60px); line-height: 1; color: var(--o); font-variant-numeric: tabular-nums; }
-.timer span { font-size: 13px; letter-spacing: 2px; color: #BFBFBF; text-transform: uppercase; }
-.steps { display: grid; gap: 14px; }
-.step { display: flex; gap: 16px; align-items: flex-start; background: #000; border: 1px solid #4A2A10; padding: 18px 20px; }
-.step .num { font-size: 40px; min-width: 40px; }
-.step .t { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 1px; text-transform: uppercase; }
-.step .d { font-size: 15.5px; color: var(--soft); line-height: 1.5; margin-top: 2px; }
+/* program */
+.prog { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start; }
+.side { position: sticky; top: 92px; background: var(--ink); color: #fff; border-radius: 16px; padding: 26px 24px; }
+.side .pill { font-size: 12px; padding: 5px 10px; border-radius: 6px; letter-spacing: .08em; }
+.side .big { font-family: var(--fd); font-size: 46px; line-height: 1; margin: 16px 0 6px; }
+.side .sub { font-size: 14px; color: #BDB6AE; padding-bottom: 18px; border-bottom: 1px solid #2A2A2A; }
+.side ol { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; font-size: 14px; }
+.side ol a { text-decoration: none; display: grid; grid-template-columns: 56px 1fr; gap: 8px; color: #E6E0D9; }
+.side ol a span { color: var(--o); font-weight: 600; }
+.side ol a:hover { color: #fff; }
+.mods { display: grid; gap: 18px; }
+.mod { background: #fff; border-radius: 16px; padding: 28px 30px; scroll-margin-top: 90px; }
+.mod .mh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.mod .mh .n { font-family: var(--fd); font-size: 54px; line-height: 1; color: var(--o); }
+.mod .mh h3 { font-size: 30px; line-height: 1.12; flex: 1 1 260px; }
+.mod .date { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: #6B635B; border: 1px solid var(--line-l); border-radius: 999px; padding: 6px 12px; }
+.mod .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.mod .res { background: var(--ink); color: #fff; border-radius: 10px; padding: 14px 18px; font-size: 14.5px; }
+.mod .res small { display: block; color: var(--o); font-weight: 700; font-size: 11.5px; letter-spacing: .14em; margin-bottom: 4px; }
 
-/* registration form */
-.reg { background: #000; border: 2px solid var(--o); padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; }
-.reg-h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 1px; }
-.reg label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #E6E6E6; }
-.reg input, .reg select, .reg textarea { font: 400 16px 'Inter', sans-serif; color: #fff; background: #111; border: 1px solid #3A3A3A; padding: 13px 14px; border-radius: 0; width: 100%; }
-.reg textarea { resize: vertical; }
-.reg select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #FE730A 50%), linear-gradient(135deg, #FE730A 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
-.reg input:focus, .reg select:focus, .reg textarea:focus { outline: none; border-color: var(--o); }
-.reg .bad { border-color: #FF4D3D; }
-.reg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-.reg button { border: 0; cursor: pointer; width: 100%; }
-.reg button[disabled] { opacity: .6; cursor: wait; }
-.reg-msg { margin: 0; font-size: 14.5px; color: #FF7A6B; min-height: 0; }
-.reg-msg:empty { display: none; }
-.reg-note { margin: 0; font-size: 12.5px; color: #8C8C8C; }
-.reg-ok { background: #000; border: 2px solid var(--o); padding: 30px 24px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.reg-ok[hidden], .reg[hidden] { display: none; }
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--card); border: 1px solid var(--line-d); border-radius: 14px; padding: 28px 26px; }
+.step .sn { display: flex; align-items: center; gap: 12px; }
+.step .sn b { width: 40px; height: 40px; border-radius: 50%; background: var(--o); color: #120700; display: grid; place-items: center; font-weight: 700; }
+.step .sn span { font-size: 12px; letter-spacing: .14em; color: #8E8781; }
+.step h3 { font-size: 28px; margin: 18px 0 8px; }
+.step p { margin: 0; color: #CFC8C0; font-size: 15.5px; }
 
-/* about */
-.about { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
-.about > img { flex: 1 1 320px; min-width: 0; width: 100%; max-width: 440px; height: 560px; object-fit: cover; object-position: 50% 20%; display: block; border-bottom: 6px solid var(--o); }
-.about > div { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
-.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.stat { border: 1px solid #333; padding: 16px; }
-.stat .num { font-size: 38px; }
-.stat div:last-child { font-size: 15px; color: var(--soft); margin-top: 6px; }
-.small { font-size: 15.5px; line-height: 1.6; color: #A6A6A6; margin: 0; }
+/* results + bonus */
+.res2 { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: start; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.check { background: #fff; border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 15.5px; }
+.check::before { content: "✓"; width: 26px; height: 26px; border-radius: 50%; background: var(--o); color: #120700; font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+.bonus { background: var(--ink); color: #fff; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.bonus h3 { font-size: 34px; line-height: 1.05; }
+.bonus p { margin: 0; color: #CFC8C0; font-size: 15px; }
+.bl { display: grid; gap: 10px; }
+.bl a { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; text-decoration: none; border: 1px solid #2C2C2C; border-radius: 10px; padding: 14px 16px; transition: border-color .15s; }
+.bl a:hover { border-color: var(--o); }
+.bl a b { display: block; font-weight: 600; font-size: 15.5px; }
+.bl a small { color: #A8A29C; font-size: 13px; }
+.bl a i { font-style: normal; color: var(--o); font-size: 20px; }
+
+/* for whom */
+.for { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+.plus { list-style: none; margin: 0; padding: 0; display: grid; }
+.plus li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 18px 0; border-bottom: 1px solid var(--line-l); font-size: 17px; }
+.plus li::before { content: "+"; color: var(--o); font-size: 24px; line-height: 1; font-weight: 500; }
+.plus li b { font-weight: 600; }
+
+/* speaker */
+.spk { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.spk .img { border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 5; }
+.spk .img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.spk h2 { margin: 10px 0 14px; }
+.spk .role { font-size: 17px; margin: 0 0 22px; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.stat { background: #fff; border-radius: 12px; padding: 16px 18px; }
+.stat b { display: block; font-family: var(--fd); font-weight: 400; font-size: 42px; line-height: 1; color: var(--o); }
+.stat span { font-size: 14px; color: #4E4740; }
+.quote { font-family: var(--fd); font-style: italic; font-size: 22px; line-height: 1.35; border-left: 2px solid var(--o); padding-left: 18px; margin: 0 0 18px; }
+.small { font-size: 14.5px; margin: 0; }
 
 /* clients */
-.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-.logos div { background: #fff; height: 96px; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
-.logos img { max-height: 76px; max-width: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.logos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.logos div { height: 92px; border: 1px solid #EEE8E0; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 12px; background: #fff; }
+.logos img { max-height: 64px; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 
 /* reviews */
-.rev { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-color: var(--o) #1a1a1a; }
-.rev img { flex: 0 0 auto; width: 300px; height: auto; scroll-snap-align: start; border: 1px solid var(--line); display: block; }
+.revs { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; align-items: flex-start; scrollbar-color: var(--o) #1a1a1a; }
+.revs img { flex: 0 0 auto; width: 300px; height: auto; border-radius: 12px; scroll-snap-align: start; }
+.rev-nav { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.rev-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #3A3A3A; background: transparent; color: #fff; font-size: 18px; cursor: pointer; }
+.rev-nav button:hover { border-color: var(--o); color: var(--o); }
+
+/* faq */
+.faq { max-width: 860px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { background: #fff; border-radius: 12px; padding: 0 22px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-weight: 600; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--o); font-size: 26px; font-weight: 400; line-height: 1; transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0 0 20px; color: #4E4740; font-size: 15.5px; }
+.faq details p a { color: var(--o); }
 
 /* final */
-.final { background: var(--o); color: #000; }
-.final .in { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between; padding-top: 64px; padding-bottom: 64px; }
-.final .in > div:first-child { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.final .k { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: 5px; }
-.final .h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1; text-transform: uppercase; }
-.final p { margin: 0; font-size: 18px; font-weight: 600; max-width: 620px; }
-.final .btns { flex-direction: column; }
-.btn.dark { background: #000; color: #fff; font-weight: 700; font-size: 19px; padding: 20px 32px; }
-.btn.dark:hover { color: #fff; }
-.btn.dline { border: 2px solid #000; color: #000; font-weight: 600; font-size: 17px; padding: 16px 26px; }
-.btn.dline:hover { color: #000; }
-footer { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; padding-top: 32px; padding-bottom: 32px; font-size: 14px; color: #8C8C8C; }
-footer img { width: 150px; height: auto; display: block; }
+.final { text-align: center; }
+.final .q { font-family: var(--fd); font-style: italic; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.2; max-width: 900px; margin: 0 auto; }
+.final .q em { color: var(--o); }
+.final .who { margin: 16px 0 56px; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #8E8781; }
+.final h2 { margin-bottom: 14px; }
+.final .when { color: #CFC8C0; margin: 0 0 28px; }
+.timer { display: inline-grid; grid-template-columns: repeat(4, minmax(0, 92px)); gap: 10px; margin: 6px 0 30px; }
+.timer div { background: var(--card); border: 1px solid var(--line-d); border-radius: 12px; padding: 14px 6px; }
+.timer b { display: block; font-family: var(--fd); font-weight: 400; font-size: 46px; line-height: 1; color: var(--o); font-variant-numeric: tabular-nums; }
+.timer span { font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8E8781; }
+.final .row { justify-content: center; }
+.final .tg { margin: 22px 0 0; font-size: 15px; color: #A8A29C; }
+.final .tg a { color: var(--o); }
+footer { border-top: 1px solid #1C1C1C; padding: 26px 0; font-size: 13.5px; color: #8E8781; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
 footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+footer a { color: #CFC8C0; text-decoration: none; }
+footer a:hover { color: var(--o); }
 
-@media (max-width: 720px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ba { grid-template-columns: 1fr 34px 1fr; }
-  .ba > div { padding: 14px 12px; font-size: 15px; }
-  .ba .h { letter-spacing: 2px; font-size: 13px; }
-  .mods { grid-template-columns: 1fr; }
-  .about > img { height: 440px; }
-  .rev img { width: 250px; }
-  .hero .tag { bottom: 16px; }
+/* modal form */
+.modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal.on { display: flex; }
+.box { position: relative; background: #fff; color: var(--ink); border-radius: 16px; width: 100%; max-width: 520px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 30px 28px 26px; }
+.box .x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; background: #F1EBE3; border-radius: 50%; font-size: 22px; cursor: pointer; line-height: 1; color: var(--ink); }
+.box h3 { font-size: 34px; line-height: 1.05; margin: 0 40px 6px 0; }
+.box .sub { margin: 0 0 18px; color: #6B635B; font-size: 14.5px; }
+.reg { display: grid; gap: 12px; }
+.reg label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: #2A2622; }
+.reg input, .reg select, .reg textarea { font: 400 16px var(--fb); color: var(--ink); background: #FAF7F3; border: 1px solid #DCD3C8; border-radius: 8px; padding: 12px 14px; width: 100%; }
+.reg textarea { resize: vertical; }
+.reg select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #FF740A 50%), linear-gradient(135deg, #FF740A 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+.reg input:focus, .reg select:focus, .reg textarea:focus { outline: none; border-color: var(--o); box-shadow: 0 0 0 3px rgba(255,116,10,.15); }
+.reg .bad { border-color: #E5483A; }
+.reg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.reg button { width: 100%; border: 0; margin-top: 4px; }
+.reg button[disabled] { opacity: .6; cursor: wait; }
+.reg-msg { margin: 0; font-size: 14px; color: #D23B2E; }
+.reg-msg:empty { display: none; }
+.reg-note { margin: 0; font-size: 12px; color: #8E8781; }
+.ok { text-align: center; padding: 18px 0 6px; display: grid; gap: 12px; justify-items: center; }
+.ok h3 { margin: 0; }
+.ok .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--o); color: #120700; display: grid; place-items: center; font-size: 30px; font-weight: 700; }
+.ok p { margin: 0; color: #4E4740; }
+[hidden] { display: none !important; }
+
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .hero .wrap, .res2, .for, .spk, .prog { grid-template-columns: 1fr; }
+  .hero .photo { max-width: 460px; }
+  .side { position: static; }
+  .pains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: 1fr; }
+  .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  section { padding: 72px 0; }
+  .hero { padding: 36px 0 72px; }
+  .top img { height: 34px; }
+  .top .btn { padding: 10px 14px; font-size: 13.5px; }
+  .pains, .cards, .checks { grid-template-columns: 1fr; }
+  .cardd { grid-template-columns: 52px 1fr; padding: 22px; }
+  .cardd .n { font-size: 44px; }
+  .mod { padding: 22px 20px; }
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .logos div { height: 76px; }
+  .revs img { width: 260px; }
+  .timer { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .timer b { font-size: 36px; }
+  .stat b { font-size: 34px; }
 }
 </style>
 </head>
 <body>
 
-<div class="wrap"><header class="top">
-  <img src="img/logo.png" alt="Oksana Vynnytska Business Coach">
-  <div class="badge">СТАРТ — 12 СІЧНЯ 2027</div>
-</header></div>
+<header class="top"><div class="wrap">
+  <a href="#"><img src="img/logo.png" alt="Oksana Vynnytska Business Coach"></a>
+  <nav>
+    <a href="#program">Програма</a>
+    <a href="#for">Для кого</a>
+    <a href="#speaker">Авторка</a>
+    <a href="#reviews">Відгуки</a>
+    <a href="#faq">Питання</a>
+  </nav>
+  <button class="btn o" data-open>Залишити заявку</button>
+</div></header>
 
-<section class="wrap hero">
-  <div class="txt">
-    <div class="ey">ОНЛАЙН-КУРС · 6 МОДУЛІВ · ZOOM</div>
-    <h1>Лідерство <span>та команда</span></h1>
-    <p>Для власників і керівників, які хочуть, щоб команда брала відповідальність і давала результат без постійного контролю.</p>
-    <div class="facts">
-      <div class="fact on"><b>12.01</b><span>старт курсу</span></div>
-      <div class="fact"><b>2 місяці</b><span>тривалість</span></div>
-      <div class="fact"><b>6 модулів</b><span>системна програма</span></div>
-      <div class="fact"><b>Вівторок</b><span>новий модуль у Zoom</span></div>
-    </div>
-    <div class="btns">
-      <a class="btn fill" href="#join">ЗАРЕЄСТРУВАТИСЯ НА КУРС</a>
-      <a class="btn line" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">ЗАПИТАТИ В TELEGRAM</a>
-    </div>
-  </div>
-  <div class="pic">
-    <img src="img/oksana-hero.webp" alt="Бізнес-коуч Оксана Винницька">
-    <div class="tag"><small>АВТОРКА КУРСУ</small><b>ОКСАНА ВИННИЦЬКА</b></div>
-  </div>
-</section>
-
-<section class="band"><div class="wrap sec">
-  <div class="two">
-    <div>
-      <h2>Команда чекає ваших рішень, <span>а бізнес тримається на вас?</span></h2>
-      <p class="lead">Ви ставите задачі, а їх повертають вам назад. Мотивація в команді йде хвилями. Делегування перетворюється на постійний контроль, і поїхати у відпустку без телефону здається нереальним.</p>
-      <p class="lead">Ми часто чекаємо, що зміниться команда. Але управління — це взаємний процес.</p>
-    </div>
-    <div class="quote">
-      <div class="big">Сильна команда починається із сильного лідера.</div>
-      <p class="lead">Не намагайтеся змінити всіх працівників. <b style="color:#fff">Почніть зі зміни системи, в якій вони працюють.</b> Саме цьому присвячений курс «Лідерство та команда».</p>
-    </div>
-  </div>
-</div></section>
-
-<section id="for" class="wrap sec">
-  <div class="ey">ДЛЯ КОГО</div>
-  <h2>Це навчання для вас, <span>якщо…</span></h2>
-  <div class="grid">
-    <div class="card"><div class="bar"></div><div class="t">Ви власник бізнесу</div><div class="d">І втомилися бути центром усіх рішень.</div></div>
-    <div class="card"><div class="bar"></div><div class="t">Ви керівник</div><div class="d">І хочете перейти від контролю до ефективного управління.</div></div>
-    <div class="card"><div class="bar"></div><div class="t">Потенціал команди не розкритий</div><div class="d">Ви бачите, що люди можуть більше, ніж дають зараз.</div></div>
-    <div class="card"><div class="bar"></div><div class="t">Хочете делегувати</div><div class="d">Без постійного повернення завдань до вас.</div></div>
-    <div class="card"><div class="bar"></div><div class="t">Хочете розвивати людей</div><div class="d">А не просто вимагати від них результату.</div></div>
-    <div class="card"><div class="bar"></div><div class="t">Готові працювати над собою</div><div class="d">Як над лідером, а не лише над процесами.</div></div>
-  </div>
-</section>
-
-<section class="band"><div class="wrap sec">
-  <div class="ey">ЩО ЗМІНИТЬСЯ</div>
-  <h2>Було → <span>стало</span></h2>
-  <div class="ba">
-    <div class="h was">БУЛО</div><div class="arr"></div><div class="h now">СТАЛО</div>
-    <div class="was">Команда чекає ваших рішень</div><div class="arr">→</div><div class="now">Люди приходять з варіантами рішень</div>
-    <div class="was">Делегування = контроль</div><div class="arr">→</div><div class="now">Делегуєте за алгоритмом і перевіряєте результат</div>
-    <div class="was">Мотивація хвилями</div><div class="arr">→</div><div class="now">Знаєте, що рухає кожною людиною</div>
-    <div class="was">Бізнес тримається на вас</div><div class="arr">→</div><div class="now">Можете поїхати у відпустку на тиждень</div>
-  </div>
-</div></section>
-
-<section class="wrap sec">
-  <div class="ey">ФОРМАТ НАВЧАННЯ</div>
-  <h2>Не лекції про лідерство, <span>а системна робота над тим, як ви управляєте</span></h2>
-  <p class="lead">Курс триває 2 місяці. Щовівторка — новий модуль онлайн у Zoom, а між зустрічами ви застосовуєте інструменти зі своєю командою.</p>
-  <div class="grid">
-    <div class="card"><div class="num" style="font-size:48px">01</div><div class="t">Моделі й алгоритми</div><div class="d">Зрозумілі схеми управління, які можна застосувати одразу.</div></div>
-    <div class="card"><div class="num" style="font-size:48px">02</div><div class="t">Практика на вашій команді</div><div class="d">Завдання, які ви виконуєте зі своїми людьми між модулями.</div></div>
-    <div class="card"><div class="num" style="font-size:48px">03</div><div class="t">Переосмислення підходу</div><div class="d">Аналіз власного стилю управління і план розвитку як лідера.</div></div>
-  </div>
-</section>
-
-<section id="program" class="band"><div class="wrap sec">
-  <div class="ey">ПРОГРАМА · 6 МОДУЛІВ</div>
-  <h2>Що розбираємо <span>на курсі</span></h2>
-  <div class="mods">
-    <div class="mod">
-      <div class="mh"><span class="num">01</span><div><small>МОДУЛЬ 1</small><h3>Ефективний лідер. Стилі управління</h3></div></div>
-      <div class="dot">Менеджмент і лідерство</div><div class="dot">Управлінські компетенції</div><div class="dot">Основні помилки керівника</div><div class="dot">Ситуативне лідерство</div><div class="dot">Аналіз власного стилю управління</div>
-      <div class="res"><b>Результат:</b> розумієте свій стиль управління і його вплив на команду.</div>
-    </div>
-    <div class="mod">
-      <div class="mh"><span class="num">02</span><div><small>МОДУЛЬ 2</small><h3>Навички постановки цілей</h3></div></div>
-      <div class="dot">SMART</div><div class="dot">Алгоритм постановки завдань</div><div class="dot">Як формулювати очікуваний результат</div><div class="dot">Перешкоди у досягненні цілей</div><div class="dot">Коучингові техніки аналізу результатів</div>
-      <div class="res"><b>Результат:</b> ставите цілі й завдання так, що люди розуміють очікуваний результат.</div>
-    </div>
-    <div class="mod">
-      <div class="mh"><span class="num">03</span><div><small>МОДУЛЬ 3</small><h3>Ефективна робота в команді</h3></div></div>
-      <div class="dot">Вади команди</div><div class="dot">Принципи побудови ефективної команди</div><div class="dot">Ролі в команді</div><div class="dot">Цінності команди</div><div class="dot">Прийняття рішень</div>
-      <div class="res"><b>Результат:</b> вмієте оцінити ефективність команди і бачите, що змінити.</div>
-    </div>
-    <div class="mod">
-      <div class="mh"><span class="num">04</span><div><small>МОДУЛЬ 4</small><h3>Комунікація та управління конфліктами</h3></div></div>
-      <div class="dot">Основні помилки комунікації</div><div class="dot">Ненасильницьке спілкування</div><div class="dot">Асертивність</div><div class="dot">Причини конфліктів</div><div class="dot">Стратегії управління конфліктами</div>
-      <div class="res"><b>Результат:</b> конструктивно комунікуєте й працюєте з конфліктами.</div>
-    </div>
-    <div class="mod">
-      <div class="mh"><span class="num">05</span><div><small>МОДУЛЬ 5</small><h3>Мотивація команди</h3></div></div>
-      <div class="dot">Матеріальна та нематеріальна мотивація</div><div class="dot">Причини демотивації</div><div class="dot">Мотиваційний профіль</div><div class="dot">Коучингова мотиваційна бесіда</div><div class="dot">Лояльність персоналу</div>
-      <div class="res"><b>Результат:</b> розумієте мотиваційні потреби різних людей.</div>
-    </div>
-    <div class="mod">
-      <div class="mh"><span class="num">06</span><div><small>МОДУЛЬ 6</small><h3>Розвиваючий зворотний звʼязок</h3></div></div>
-      <div class="dot">Психологічні аспекти зворотного звʼязку</div><div class="dot">AID, ORID та коучингові моделі</div><div class="dot">Розвиваючий і мотивуючий зворотний звʼязок</div><div class="dot">Робота з опором</div><div class="dot">Практика складних розмов</div>
-      <div class="res"><b>Результат:</b> даєте зворотний звʼязок, який допомагає людям розвиватися.</div>
-    </div>
-  </div>
-</div></section>
-
-<section class="wrap sec">
-  <div class="ey">РЕЗУЛЬТАТ КУРСУ</div>
-  <h2>Що ви отримаєте <span>в результаті</span></h2>
-  <div class="results">
-    <div class="dot">Розумієте свій стиль управління і його вплив на команду</div>
-    <div class="dot">Ставите цілі так, що люди розуміють очікуваний результат</div>
-    <div class="dot">Делегуєте і розвиваєте самостійність працівників</div>
-    <div class="dot">Оцінюєте ефективність команди</div>
-    <div class="dot">Розумієте мотиваційні потреби різних людей</div>
-    <div class="dot">Конструктивно комунікуєте й працюєте з конфліктами</div>
-    <div class="dot">Даєте зворотний звʼязок, що розвиває</div>
-    <div class="dot">Маєте власний план розвитку лідерських компетенцій</div>
-  </div>
-  <p class="lead">Моя задача — не просто передати знання. <b style="color:#fff">Найважливіше — інструменти, які ви застосовуєте у своїй реальній управлінській практиці.</b></p>
-</section>
-
-<section id="join" class="offer"><div class="wrap in">
+<section class="hero dark"><div class="wrap">
   <div>
-    <div class="ey">РЕЄСТРАЦІЯ</div>
-    <h2>Спецумови участі <span>діють до 1 січня</span></h2>
-    <p class="lead">Заповніть анкету реєстрації до 1 січня, щоб долучитися до курсу на спеціальних умовах. Я зв’яжуся з вами особисто і розповім усі деталі.</p>
-    <div class="timer" id="timer" aria-live="polite">
-      <div><b id="t-d">00</b><span>днів</span></div>
-      <div><b id="t-h">00</b><span>годин</span></div>
-      <div><b id="t-m">00</b><span>хвилин</span></div>
-      <div><b id="t-s">00</b><span>секунд</span></div>
+    <span class="pill">Старт 12 січня · Zoom</span>
+    <div class="meta">Онлайн-курс · 6 модулів · 2 місяці</div>
+    <h1>Лідерство та <em>команда</em></h1>
+    <p class="lead">Для власників і керівників, які хочуть, щоб команда брала відповідальність і давала результат без постійного контролю.</p>
+    <ul class="dash">
+      <li>Як ставити цілі так, щоб люди розуміли очікуваний результат?</li>
+      <li>Як делегувати без постійного повернення завдань до вас?</li>
+      <li>Як знайти ключ до мотивації кожного члена команди?</li>
+    </ul>
+    <div class="row">
+      <button class="btn o big" data-open>Зареєструватися на курс →</button>
+      <a class="btn ghost big" href="#program">Дивитися програму</a>
     </div>
-    <p class="small">Питання щодо програми — у Telegram <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">@oksanavynnytska</a>.</p>
   </div>
-  <div>
-    <form class="reg" id="reg" novalidate>
-      <div class="reg-h">АНКЕТА РЕЄСТРАЦІЇ</div>
-      <label>Ім’я та прізвище *<input name="name" autocomplete="name" placeholder="Як до вас звертатися"></label>
-      <label>Телефон *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
-      <label>Telegram або Instagram<input name="contact" placeholder="@нікнейм"></label>
-      <label>Ваша роль<select name="role"><option value="">Оберіть</option><option>Власник бізнесу</option><option>Керівник / топменеджер</option><option>Керівник відділу</option><option>Готуюся стати керівником</option><option>Інше</option></select></label>
-      <label>Скільки людей у вашій команді<select name="team"><option value="">Оберіть</option><option>До 5</option><option>5–15</option><option>15–50</option><option>Понад 50</option></select></label>
-      <label>Що хочете змінити в управлінні командою?<textarea name="request" rows="3" placeholder="Ваш головний запит до курсу"></textarea></label>
-      <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn fill" type="submit" id="regBtn">ЗАРЕЄСТРУВАТИСЯ</button>
-      <p class="reg-msg" id="regMsg" aria-live="polite"></p>
-      <p class="reg-note">Натискаючи кнопку, ви погоджуєтеся, що я зв’яжуся з вами щодо курсу.</p>
-    </form>
-    <div class="reg-ok" id="regOk" hidden>
-      <div class="num" style="font-size:56px">✓</div>
-      <div class="reg-h">ДЯКУЮ, ЗАЯВКУ ОТРИМАНО!</div>
-      <p class="lead">Я зв’яжуся з вами найближчим часом. Якщо хочете швидше — напишіть мені в Telegram.</p>
-      <a class="btn fill" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">НАПИСАТИ В TELEGRAM</a>
+  <div class="photo">
+    <img src="img/oksana-1.jpg" alt="Бізнес-коуч Оксана Винницька">
+    <div class="cap"><small>Бізнес-коуч · топ бізнес-тренерка з продажів та лідерства</small><b>Оксана Винницька</b><span>120+ компаній · 12+ років досвіду</span></div>
+  </div>
+</div></section>
+
+<section class="cream"><div class="wrap">
+  <div class="head"><h2>Команда є, але результат досі <em>тримається на вас?</em></h2></div>
+  <div class="pains">
+    <div class="pain"><b>01</b><span>Команда чекає ваших рішень, і кожне питання повертається до вас.</span></div>
+    <div class="pain"><b>02</b><span>Делегування перетворюється на контроль: простіше зробити самому.</span></div>
+    <div class="pain"><b>03</b><span>Мотивація йде хвилями, і незрозуміло, що насправді рухає людьми.</span></div>
+    <div class="pain"><b>04</b><span>Потенціал команди реалізований не повністю, хоча люди можуть більше.</span></div>
+    <div class="pain"><b>05</b><span>Конфлікти і складні розмови відкладаються, поки не стане пізно.</span></div>
+    <div class="pain"><b>06</b><span>Бізнес тримається на вас, і поїхати у відпустку без телефону нереально.</span></div>
+  </div>
+  <p class="concl">Не намагайтеся змінити всіх працівників. <em>Почніть зі зміни системи, в якій вони працюють.</em></p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="head"><h2>Через 2 місяці ви <em>керуєте по-іншому</em></h2></div>
+  <div class="cards">
+    <div class="cardd"><div class="n">01</div><div><h3>Люди приходять з рішеннями</h3><div class="was">Команда чекає ваших рішень</div><p>Ставите питання так, що працівник сам шукає варіанти.</p></div></div>
+    <div class="cardd"><div class="n">02</div><div><h3>Делегуєте за алгоритмом</h3><div class="was">Делегування = контроль</div><p>Передаєте результат і перевіряєте його, а не кожен крок.</p></div></div>
+    <div class="cardd"><div class="n">03</div><div><h3>Знаєте, що рухає людьми</h3><div class="was">Мотивація хвилями</div><p>Розумієте мотиваційний профіль кожного члена команди.</p></div></div>
+    <div class="cardd"><div class="n">04</div><div><h3>Бізнес працює без вас</h3><div class="was">Бізнес тримається на вас</div><p>Можете поїхати у відпустку на тиждень, і команда впорається.</p></div></div>
+  </div>
+</div></section>
+
+<section id="program" class="cream"><div class="wrap">
+  <div class="head"><h2>Програма: <em>6 модулів, 6 вівторків</em></h2><p class="muted">Щовівторка — новий модуль онлайн у Zoom. Між модулями ви застосовуєте інструменти зі своєю командою.</p></div>
+  <div class="prog">
+    <aside class="side">
+      <span class="pill">ZOOM · ОНЛАЙН</span>
+      <div class="big">з 12 січня</div>
+      <div class="sub">Щовівторка новий модуль · 2 місяці навчання й практики</div>
+      <ol>
+        <li><a href="#m1"><span>12.01</span>Ефективний лідер</a></li>
+        <li><a href="#m2"><span>19.01</span>Постановка цілей</a></li>
+        <li><a href="#m3"><span>26.01</span>Робота в команді</a></li>
+        <li><a href="#m4"><span>02.02</span>Комунікація і конфлікти</a></li>
+        <li><a href="#m5"><span>09.02</span>Мотивація команди</a></li>
+        <li><a href="#m6"><span>16.02</span>Зворотний звʼязок</a></li>
+      </ol>
+    </aside>
+    <div class="mods">
+      <div class="mod" id="m1"><div class="mh"><span class="n">01</span><h3>Ефективний лідер. Стилі управління</h3><span class="date">Вт, 12 січня</span></div>
+        <div class="chips"><span class="chip">Менеджмент і лідерство</span><span class="chip">Управлінські компетенції</span><span class="chip">Основні помилки керівника</span><span class="chip">Ситуативне лідерство</span><span class="chip">Аналіз власного стилю управління</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Розумієте свій стиль управління і його вплив на команду.</div></div>
+      <div class="mod" id="m2"><div class="mh"><span class="n">02</span><h3>Навички постановки цілей</h3><span class="date">Вт, 19 січня</span></div>
+        <div class="chips"><span class="chip">SMART</span><span class="chip">Алгоритм постановки завдань</span><span class="chip">Як формулювати очікуваний результат</span><span class="chip">Перешкоди у досягненні цілей</span><span class="chip">Коучингові техніки аналізу результатів</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Ставите цілі й завдання так, що люди розуміють очікуваний результат.</div></div>
+      <div class="mod" id="m3"><div class="mh"><span class="n">03</span><h3>Ефективна робота в команді</h3><span class="date">Вт, 26 січня</span></div>
+        <div class="chips"><span class="chip">Вади команди</span><span class="chip">Принципи побудови ефективної команди</span><span class="chip">Ролі в команді</span><span class="chip">Цінності команди</span><span class="chip">Прийняття рішень</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Вмієте оцінити ефективність команди і бачите, що змінити.</div></div>
+      <div class="mod" id="m4"><div class="mh"><span class="n">04</span><h3>Комунікація та управління конфліктами</h3><span class="date">Вт, 2 лютого</span></div>
+        <div class="chips"><span class="chip">Основні помилки комунікації</span><span class="chip">Ненасильницьке спілкування</span><span class="chip">Асертивність</span><span class="chip">Причини конфліктів</span><span class="chip">Стратегії управління конфліктами</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Конструктивно комунікуєте й працюєте з конфліктами.</div></div>
+      <div class="mod" id="m5"><div class="mh"><span class="n">05</span><h3>Мотивація команди</h3><span class="date">Вт, 9 лютого</span></div>
+        <div class="chips"><span class="chip">Матеріальна та нематеріальна мотивація</span><span class="chip">Причини демотивації</span><span class="chip">Мотиваційний профіль</span><span class="chip">Коучингова мотиваційна бесіда</span><span class="chip">Лояльність персоналу</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Розумієте мотиваційні потреби різних людей.</div></div>
+      <div class="mod" id="m6"><div class="mh"><span class="n">06</span><h3>Розвиваючий зворотний звʼязок</h3><span class="date">Вт, 16 лютого</span></div>
+        <div class="chips"><span class="chip">Психологічні аспекти зворотного звʼязку</span><span class="chip">AID, ORID та коучингові моделі</span><span class="chip">Розвиваючий і мотивуючий зворотний звʼязок</span><span class="chip">Робота з опором</span><span class="chip">Практика складних розмов</span></div>
+        <div class="res"><small>РЕЗУЛЬТАТ</small>Даєте зворотний звʼязок, який допомагає людям розвиватися.</div></div>
+      <div class="center" style="margin-top:12px"><button class="btn o big" data-open>Залишити заявку →</button></div>
     </div>
   </div>
 </div></section>
 
-<section class="wrap sec">
-  <div class="about">
-    <img src="img/oksana.jpg" alt="Оксана Винницька">
+<section class="dark"><div class="wrap">
+  <div class="head center"><h2>Не лекції про лідерство, а робота з <em>вашою реальною командою</em></h2></div>
+  <div class="steps">
+    <div class="step"><div class="sn"><b>1</b><span>КРОК 01</span></div><h3>Моделі й алгоритми</h3><p>Зрозумілі схеми управління, які можна застосувати одразу після модуля.</p></div>
+    <div class="step"><div class="sn"><b>2</b><span>КРОК 02</span></div><h3>Практика на вашій команді</h3><p>Завдання, які ви виконуєте зі своїми людьми між вівторками.</p></div>
+    <div class="step"><div class="sn"><b>3</b><span>КРОК 03</span></div><h3>Переосмислення підходу</h3><p>Аналіз власного стилю управління і план розвитку як лідера.</p></div>
+  </div>
+</div></section>
+
+<section class="cream"><div class="wrap">
+  <div class="res2">
     <div>
-      <div class="ey">АВТОРКА КУРСУ</div>
-      <h2>Оксана Винницька</h2>
-      <p class="lead">Бізнес-коуч, топ бізнес-тренерка з продажів та лідерства, агентка змін у бізнесі. Менторка в Rise, входить у ТОП-100 жінок України.</p>
-      <div class="stats">
-        <div class="stat"><div class="num">12+</div><div>років досвіду у сфері персоналу та продажів у корпоративному бізнесі</div></div>
-        <div class="stat"><div class="num">120+</div><div>компаній довірили навчання команд з 2017 року</div></div>
-        <div class="stat"><div class="num">1000+</div><div>коуч-сесій з керівниками</div></div>
-        <div class="stat"><div class="num">5000+</div><div>учасників моїх програм</div></div>
+      <div class="head" style="margin-bottom:32px"><h2>Що ви отримаєте <em>в результаті</em></h2></div>
+      <div class="checks">
+        <div class="check">Розумієте свій стиль управління і його вплив на команду</div>
+        <div class="check">Ставите цілі так, що люди розуміють очікуваний результат</div>
+        <div class="check">Делегуєте і розвиваєте самостійність працівників</div>
+        <div class="check">Оцінюєте ефективність команди</div>
+        <div class="check">Розумієте мотиваційні потреби різних людей</div>
+        <div class="check">Конструктивно комунікуєте й працюєте з конфліктами</div>
+        <div class="check">Даєте зворотний звʼязок, що розвиває</div>
+        <div class="check">Маєте власний план розвитку лідерських компетенцій</div>
       </div>
-      <p class="small">Практичний досвід HR та корпоративної бізнес-тренерки Західного регіону в компаніях «Миколаївцемент» (Lafarge), ПАТ «Львівобленерго», «Інтайм», ТОВ «Галіція-Трейд» (група T.B.Fruit), S.Group. 9 років — незалежна бізнес-тренерка з лідерства та продажів.</p>
+    </div>
+    <div class="bonus">
+      <span class="kick">Бонус для учасників</span>
+      <h3>Діагностика лідера і команди <em>перед стартом</em></h3>
+      <p>Пройдіть тести до першого модуля: ви побачите свою точку старту, а я — ваш запит. Після курсу пройдіть їх знову і порівняйте результат.</p>
+      <div class="bl">
+        <a href="https://lider-chy-menedzher.netlify.app/" target="_blank" rel="noopener"><span><b>Лідер чи менеджер?</b><small>16 ситуацій · 4 хвилини</small></span><i>→</i></a>
+        <a href="../stil-upravlinnya/" target="_blank" rel="noopener"><span><b>Мій стиль управління</b><small>12 ситуацій · 3 хвилини</small></span><i>→</i></a>
+        <a href="../diagnostyka-komandy/" target="_blank" rel="noopener"><span><b>Діагностика команди</b><small>12 тверджень · 3 хвилини</small></span><i>→</i></a>
+      </div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="band"><div class="wrap sec">
-  <div class="ey">КЛІЄНТИ КОРПОРАТИВНИХ ТРЕНІНГІВ З 2017 РОКУ</div>
-  <h2>Мені довіряють <span>навчання команд</span></h2>
+<section id="for" class="white"><div class="wrap">
+  <div class="for">
+    <div class="head" style="margin-bottom:0"><span class="kick">Для кого</span><h2>Це навчання <em>для вас</em>, якщо ви:</h2><p class="muted">Найбільше користі отримаєте, якщо вже керуєте людьми: практичні завдання ви виконуєте зі своєю командою.</p></div>
+    <ul class="plus">
+      <li><span><b>власник бізнесу</b> і втомилися бути центром усіх рішень;</span></li>
+      <li><span><b>керівник</b> і хочете перейти від контролю до ефективного управління;</span></li>
+      <li><span>бачите, що <b>потенціал вашої команди</b> реалізований не повністю;</span></li>
+      <li><span>хочете <b>делегувати</b> без постійного повернення завдань;</span></li>
+      <li><span>хочете <b>розвивати людей</b>, а не просто вимагати результату;</span></li>
+      <li><span>готові <b>працювати над собою</b> як лідером.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="speaker" class="cream"><div class="wrap">
+  <div class="spk">
+    <div class="img"><img src="img/oksana-2.jpg" alt="Оксана Винницька"></div>
+    <div>
+      <span class="kick">Авторка курсу</span>
+      <h2>Оксана <em>Винницька</em></h2>
+      <p class="role muted">Бізнес-коуч, топ бізнес-тренерка з продажів та лідерства, агентка змін у бізнесі. Менторка в Rise, входить у ТОП-100 жінок України.</p>
+      <div class="stats">
+        <div class="stat"><b>12+</b><span>років у сфері персоналу та продажів у корпоративному бізнесі</span></div>
+        <div class="stat"><b>120+</b><span>компаній довірили навчання команд з 2017 року</span></div>
+        <div class="stat"><b>1000+</b><span>коуч-сесій з керівниками</span></div>
+        <div class="stat"><b>5000+</b><span>учасників моїх програм</span></div>
+      </div>
+      <p class="quote">«Ваше лідерство — не про те, щоб усі потребували вас. Ваше лідерство — про те, щоб поруч із вами люди ставали сильнішими».</p>
+      <p class="small muted">Практичний досвід HR і корпоративної бізнес-тренерки Західного регіону в компаніях «Миколаївцемент» (Lafarge), ПАТ «Львівобленерго», «Інтайм», ТОВ «Галіція-Трейд» (група T.B.Fruit), S.Group. 9 років — незалежна бізнес-тренерка з лідерства та продажів.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="white" style="padding-top:88px;padding-bottom:88px"><div class="wrap">
+  <div class="head center"><span class="kick">Клієнти корпоративних тренінгів з 2017 року</span><h2>Компанії, які навчали команди <em>з Оксаною</em></h2></div>
   <div class="logos">
     <div><img src="img/clients/credit-agricole.jpg" alt="Crédit Agricole"></div>
     <div><img src="img/clients/cersanit.jpg" alt="Cersanit"></div>
@@ -388,47 +444,102 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
   </div>
 </div></section>
 
-<section class="wrap sec">
-  <div class="ey">ВІДГУКИ</div>
-  <h2>Що кажуть учасники <span>моїх програм</span></h2>
-  <div class="rev">
-    <img src="../testimonial-10.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-2.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-6.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-1.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-3.jpg" alt="Відгук учасника">
-    <img src="../testimonial-4.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-5.jpg" alt="Відгук учасниці">
-    <img src="../testimonial-9.jpg" alt="Відгук учасниці">
+<section id="reviews" class="dark" style="padding-top:88px;padding-bottom:88px"><div class="wrap">
+  <div class="head center"><h2>Що кажуть <em>учасники</em></h2><p class="muted">Відгуки керівників і учасників моїх тренінгів, курсів і вебінарів</p></div>
+  <div class="revs" id="revs">
+    <img src="img/reviews/r01.jpg" alt="Відгук Вероніки Літовченко, директорки з маркетингу «Є Таке», Львів">
+    <img src="img/reviews/r02.jpg" alt="Відгук Романа, CEO FunFan, Львів">
+    <img src="img/reviews/r03.jpg" alt="Відгук Наталії Плювак про тренінг">
+    <img src="img/reviews/r04.jpg" alt="Відгук Лариси Новак про тренінг">
+    <img src="img/reviews/r05.jpg" alt="Відгук Анастасії про бізнес-школу">
+    <img src="img/reviews/r06.jpg" alt="Відгук Оксани Новотної про зустріч">
+    <img src="img/reviews/r07.jpg" alt="Відгуки учасників вебінару">
+    <img src="img/reviews/r08.jpg" alt="Відгук Катерини Бурнашевої про модуль">
+    <img src="img/reviews/r09.jpg" alt="Відгук Надії Ганжі про навчання">
+    <img src="img/reviews/r10.jpg" alt="Відгук про курс психології продажів">
+    <img src="img/reviews/r11.jpg" alt="Відгуки учасників вебінару та тренінгу у Львові">
   </div>
-</section>
+  <div class="rev-nav"><button type="button" data-rev="-1" aria-label="Попередні відгуки">←</button><button type="button" data-rev="1" aria-label="Наступні відгуки">→</button></div>
+</div></section>
 
-<section class="final"><div class="wrap in">
-  <div>
-    <div class="k">СТАРТ — 12 СІЧНЯ 2027 · ZOOM</div>
-    <div class="h">Ваше лідерство — про те, щоб поруч із вами люди ставали сильнішими</div>
-    <p>Не про те, щоб усі потребували вас. Долучайтеся до курсу «Лідерство та команда».</p>
-  </div>
-  <div class="btns">
-    <a class="btn dark" href="#join">ЗАРЕЄСТРУВАТИСЯ НА КУРС</a>
-    <a class="btn dline" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">ЗАПИТАТИ В TELEGRAM @OKSANAVYNNYTSKA</a>
+<section id="faq" class="cream"><div class="wrap">
+  <div class="head center"><h2>Часті <em>запитання</em></h2></div>
+  <div class="faq">
+    <details><summary>Коли старт і як проходить навчання?</summary><p>Старт — 12 січня 2027. Курс триває 2 місяці: щовівторка новий модуль онлайн у Zoom, а між модулями ви виконуєте практичні завдання зі своєю командою.</p></details>
+    <details><summary>Скільки коштує участь?</summary><p>Спеціальні умови участі діють до 1 січня. Заповніть анкету — я зв’яжуся з вами особисто і розповім про вартість і умови.</p></details>
+    <details><summary>Чи підійде курс, якщо я керую невеликою командою?</summary><p>Так. Постановка задач, делегування, мотивація і зворотний звʼязок потрібні в будь-якій команді, навіть із кількох людей.</p></details>
+    <details><summary>Чи потрібна підготовка?</summary><p>Ні. Достатньо досвіду управління людьми і готовності переглядати свій підхід. Перед стартом можете пройти бонусні тести, щоб побачити свою точку старту.</p></details>
+    <details><summary>Що потрібно для участі?</summary><p>Комп’ютер або телефон із Zoom, час на модуль щовівторка і на практичні завдання між модулями.</p></details>
+    <details><summary>Як зареєструватися?</summary><p>Натисніть «Залишити заявку» і заповніть анкету. Я зв’яжуся з вами, відповім на питання і розповім, як долучитися. Питання можна поставити й одразу в Telegram <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">@oksanavynnytska</a>.</p></details>
   </div>
 </div></section>
 
-<div class="wrap"><footer>
-  <img src="img/logo.png" alt="Oksana Vynnytska Business Coach">
+<section class="dark final"><div class="wrap">
+  <p class="q">«Сильна команда починається <em>із сильного лідера</em>».</p>
+  <div class="who">Оксана Винницька</div>
+  <h2>Готові керувати командою <em>по-новому?</em></h2>
+  <p class="when">Старт 12 січня · щовівторка в Zoom · спецумови участі до 1 січня</p>
+  <div class="timer" aria-live="polite">
+    <div><b id="t-d">00</b><span>днів</span></div>
+    <div><b id="t-h">00</b><span>годин</span></div>
+    <div><b id="t-m">00</b><span>хвилин</span></div>
+    <div><b id="t-s">00</b><span>секунд</span></div>
+  </div>
+  <div class="row"><button class="btn o big" data-open>Залишити заявку →</button></div>
+  <p class="tg">Маєте питання? Напишіть у <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">Telegram</a></p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2027 Oksana Vynnytska Business Coach</span>
   <nav>
     <a href="https://vynnytska.com" target="_blank" rel="noopener">vynnytska.com</a>
+    <a href="https://www.instagram.com/vynnytska.oksana" target="_blank" rel="noopener">Instagram @vynnytska.oksana</a>
     <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">Telegram</a>
     <a href="https://t.me/vynnytskaoksana" target="_blank" rel="noopener">Telegram-канал</a>
-    <a href="https://www.instagram.com/vynnytska.oksana" target="_blank" rel="noopener">Instagram</a>
   </nav>
-</footer></div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Закрити">×</button>
+    <form class="reg" id="reg" novalidate>
+      <h3 id="mt">Анкета <em>реєстрації</em></h3>
+      <p class="sub">Онлайн-курс «Лідерство та команда» · старт 12 січня. Я зв’яжуся з вами особисто.</p>
+      <label>Ім’я та прізвище *<input name="name" autocomplete="name" placeholder="Як до вас звертатися"></label>
+      <label>Телефон *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
+      <label>Telegram або Instagram<input name="contact" placeholder="@нікнейм"></label>
+      <label>Ваша роль<select name="role"><option value="">Оберіть</option><option>Власник бізнесу</option><option>Керівник / топменеджер</option><option>Керівник відділу</option><option>Готуюся стати керівником</option><option>Інше</option></select></label>
+      <label>Скільки людей у вашій команді<select name="team"><option value="">Оберіть</option><option>До 5</option><option>5–15</option><option>15–50</option><option>Понад 50</option></select></label>
+      <label>Що хочете змінити в управлінні командою?<textarea name="request" rows="3" placeholder="Ваш головний запит до курсу"></textarea></label>
+      <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn o big" type="submit" id="regBtn">Зареєструватися</button>
+      <p class="reg-msg" id="regMsg" aria-live="polite"></p>
+      <p class="reg-note">Натискаючи кнопку, ви погоджуєтеся, що я зв’яжуся з вами щодо курсу.</p>
+    </form>
+    <div class="ok" id="regOk" hidden>
+      <div class="tick">✓</div>
+      <h3>Дякую, заявку <em>отримано!</em></h3>
+      <p>Я зв’яжуся з вами найближчим часом. Якщо хочете швидше — напишіть мені в Telegram.</p>
+      <a class="btn o" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">Написати в Telegram</a>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ===== Анкета реєстрації: заявка йде туди ж, куди й заявки з сайту тренінгу у Львові ===== */
 var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFDjLUt4A6lGCfwyjh1eEY6gn7m09SsaVTgBjoVwXdTYDaR2Xg_zovRCFWQIuZwa37/exec";
 (function () {
+  var modal = document.getElementById("modal");
+  function open() { modal.classList.add("on"); document.body.style.overflow = "hidden"; setTimeout(function () { var f = document.getElementById("reg"); if (!f.hidden) f.elements["name"].focus(); }, 50); }
+  function close() { modal.classList.remove("on"); document.body.style.overflow = ""; }
+  document.querySelectorAll("[data-open]").forEach(function (b) { b.addEventListener("click", open); });
+  modal.addEventListener("click", function (e) { if (e.target === modal || e.target.hasAttribute("data-close")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  if (location.hash === "#join" || location.hash === "#reg") open();
+
+  var revs = document.getElementById("revs");
+  document.querySelectorAll("[data-rev]").forEach(function (b) { b.addEventListener("click", function () { revs.scrollBy({ left: +b.getAttribute("data-rev") * revs.clientWidth * 0.8, behavior: "smooth" }); }); });
+
   var form = document.getElementById("reg"), F = form.elements, msg = document.getElementById("regMsg"), btn = document.getElementById("regBtn");
   var utm = {}, q = new URLSearchParams(location.search), lastSent = 0;
   ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { var v = q.get(k); if (v) utm[k] = v; });
@@ -451,7 +562,7 @@ var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFDjLUt4A6lGCfwyjh1e
     F["name"].classList.toggle("bad", !name); F["phone"].classList.toggle("bad", digits.length !== 12);
     if (!name || digits.length !== 12) { msg.textContent = "Вкажіть, будь ласка, ім’я та повний номер телефону."; return; }
     if (lastSent && Date.now() - lastSent < 30000) { msg.textContent = "Заявку вже надіслано. Якщо потрібно щось додати, напишіть у Telegram @oksanavynnytska."; return; }
-    msg.textContent = ""; btn.disabled = true; btn.textContent = "НАДСИЛАЄМО…";
+    msg.textContent = ""; btn.disabled = true; btn.textContent = "Надсилаємо…";
     var u = Object.keys(utm).map(function (k) { return k + ": " + utm[k]; }).join("\n") || "немає";
     var text = "Нова заявка: онлайн-курс «Лідерство та команда» (старт 12.01)\n\n" +
       "Ім’я: " + name + "\nТелефон: " + phone +
@@ -468,7 +579,7 @@ var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFDjLUt4A6lGCfwyjh1e
     } catch (er) {
       msg.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть у Telegram @oksanavynnytska.";
     }
-    btn.disabled = false; btn.textContent = "ЗАРЕЄСТРУВАТИСЯ";
+    btn.disabled = false; btn.textContent = "Зареєструватися";
   });
 })();
 
@@ -478,8 +589,7 @@ var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFDjLUt4A6lGCfwyjh1e
   var ids = ["t-d", "t-h", "t-m", "t-s"].map(function (i) { return document.getElementById(i); });
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function tick() {
-    var left = Math.max(0, end - Date.now());
-    var s = Math.floor(left / 1000);
+    var left = Math.max(0, end - Date.now()), s = Math.floor(left / 1000);
     var v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
     ids.forEach(function (el, i) { el.textContent = pad(v[i]); });
     if (!left) clearInterval(t);
