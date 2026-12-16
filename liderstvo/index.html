@@ -109,6 +109,24 @@ header.top img { width: 200px; height: auto; display: block; }
 .step .t { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 1px; text-transform: uppercase; }
 .step .d { font-size: 15.5px; color: var(--soft); line-height: 1.5; margin-top: 2px; }
 
+/* registration form */
+.reg { background: #000; border: 2px solid var(--o); padding: 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+.reg-h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: 1px; }
+.reg label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #E6E6E6; }
+.reg input, .reg select, .reg textarea { font: 400 16px 'Inter', sans-serif; color: #fff; background: #111; border: 1px solid #3A3A3A; padding: 13px 14px; border-radius: 0; width: 100%; }
+.reg textarea { resize: vertical; }
+.reg select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #FE730A 50%), linear-gradient(135deg, #FE730A 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+.reg input:focus, .reg select:focus, .reg textarea:focus { outline: none; border-color: var(--o); }
+.reg .bad { border-color: #FF4D3D; }
+.reg .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.reg button { border: 0; cursor: pointer; width: 100%; }
+.reg button[disabled] { opacity: .6; cursor: wait; }
+.reg-msg { margin: 0; font-size: 14.5px; color: #FF7A6B; min-height: 0; }
+.reg-msg:empty { display: none; }
+.reg-note { margin: 0; font-size: 12.5px; color: #8C8C8C; }
+.reg-ok { background: #000; border: 2px solid var(--o); padding: 30px 24px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.reg-ok[hidden], .reg[hidden] { display: none; }
+
 /* about */
 .about { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .about > img { flex: 1 1 320px; min-width: 0; width: 100%; max-width: 440px; height: 560px; object-fit: cover; object-position: 50% 20%; display: block; border-bottom: 6px solid var(--o); }
@@ -175,8 +193,8 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
       <div class="fact"><b>Вівторок</b><span>новий модуль у Zoom</span></div>
     </div>
     <div class="btns">
-      <a class="btn fill" data-link="anketa" href="#join" target="_blank" rel="noopener">ЗАПОВНИТИ АНКЕТУ</a>
-      <a class="btn line" data-link="bron" href="#join" target="_blank" rel="noopener">ЗАБРОНЮВАТИ МІСЦЕ</a>
+      <a class="btn fill" href="#join">ЗАРЕЄСТРУВАТИСЯ НА КУРС</a>
+      <a class="btn line" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">ЗАПИТАТИ В TELEGRAM</a>
     </div>
   </div>
   <div class="pic">
@@ -290,25 +308,36 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
 <section id="join" class="offer"><div class="wrap in">
   <div>
-    <div class="ey">СПЕЦІАЛЬНІ УМОВИ</div>
+    <div class="ey">РЕЄСТРАЦІЯ</div>
     <h2>Спецумови участі <span>діють до 1 січня</span></h2>
-    <p class="lead">Заповніть анкету і забронюйте місце до 1 січня, щоб долучитися до курсу на спеціальних умовах. Деталі — у Telegram <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">@oksanavynnytska</a>.</p>
+    <p class="lead">Заповніть анкету реєстрації до 1 січня, щоб долучитися до курсу на спеціальних умовах. Я зв’яжуся з вами особисто і розповім усі деталі.</p>
     <div class="timer" id="timer" aria-live="polite">
       <div><b id="t-d">00</b><span>днів</span></div>
       <div><b id="t-h">00</b><span>годин</span></div>
       <div><b id="t-m">00</b><span>хвилин</span></div>
       <div><b id="t-s">00</b><span>секунд</span></div>
     </div>
+    <p class="small">Питання щодо програми — у Telegram <a href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">@oksanavynnytska</a>.</p>
   </div>
   <div>
-    <div class="ey">ЯК ДОЛУЧИТИСЯ</div>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><div><div class="t">Заповніть анкету</div><div class="d">Кілька запитань про вас і вашу команду, щоб навчання було максимально прикладним.</div></div></div>
-      <div class="step"><span class="num">2</span><div><div class="t">Забронюйте місце</div><div class="d">Бронь фіксує вашу участь і спеціальні умови.</div></div></div>
-    </div>
-    <div class="btns">
-      <a class="btn fill" data-link="anketa" href="#join" target="_blank" rel="noopener">ЗАПОВНИТИ АНКЕТУ</a>
-      <a class="btn line" data-link="bron" href="#join" target="_blank" rel="noopener">ЗАБРОНЮВАТИ МІСЦЕ</a>
+    <form class="reg" id="reg" novalidate>
+      <div class="reg-h">АНКЕТА РЕЄСТРАЦІЇ</div>
+      <label>Ім’я та прізвище *<input name="name" autocomplete="name" placeholder="Як до вас звертатися"></label>
+      <label>Телефон *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __"></label>
+      <label>Telegram або Instagram<input name="contact" placeholder="@нікнейм"></label>
+      <label>Ваша роль<select name="role"><option value="">Оберіть</option><option>Власник бізнесу</option><option>Керівник / топменеджер</option><option>Керівник відділу</option><option>Готуюся стати керівником</option><option>Інше</option></select></label>
+      <label>Скільки людей у вашій команді<select name="team"><option value="">Оберіть</option><option>До 5</option><option>5–15</option><option>15–50</option><option>Понад 50</option></select></label>
+      <label>Що хочете змінити в управлінні командою?<textarea name="request" rows="3" placeholder="Ваш головний запит до курсу"></textarea></label>
+      <input name="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn fill" type="submit" id="regBtn">ЗАРЕЄСТРУВАТИСЯ</button>
+      <p class="reg-msg" id="regMsg" aria-live="polite"></p>
+      <p class="reg-note">Натискаючи кнопку, ви погоджуєтеся, що я зв’яжуся з вами щодо курсу.</p>
+    </form>
+    <div class="reg-ok" id="regOk" hidden>
+      <div class="num" style="font-size:56px">✓</div>
+      <div class="reg-h">ДЯКУЮ, ЗАЯВКУ ОТРИМАНО!</div>
+      <p class="lead">Я зв’яжуся з вами найближчим часом. Якщо хочете швидше — напишіть мені в Telegram.</p>
+      <a class="btn fill" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">НАПИСАТИ В TELEGRAM</a>
     </div>
   </div>
 </div></section>
@@ -381,7 +410,7 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
     <p>Не про те, щоб усі потребували вас. Долучайтеся до курсу «Лідерство та команда».</p>
   </div>
   <div class="btns">
-    <a class="btn dark" data-link="anketa" href="#join" target="_blank" rel="noopener">ЗАПОВНИТИ АНКЕТУ</a>
+    <a class="btn dark" href="#join">ЗАРЕЄСТРУВАТИСЯ НА КУРС</a>
     <a class="btn dline" href="https://t.me/oksanavynnytska" target="_blank" rel="noopener">ЗАПИТАТИ В TELEGRAM @OKSANAVYNNYTSKA</a>
   </div>
 </div></section>
@@ -397,20 +426,51 @@ footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
 </footer></div>
 
 <script>
-/* ===== Посилання: вставте, щойно будуть готові ===== */
-var LINKS = {
-  anketa: "",  // посилання на анкету реєстрації
-  bron: ""     // посилання на оплату броні
-};
-var TG = "https://t.me/oksanavynnytska";
-var TG_TEXT = {
-  anketa: "Оксано, добрий день! Хочу на курс «Лідерство та команда» (старт 12.01). Надішліть, будь ласка, анкету реєстрації.",
-  bron: "Оксано, добрий день! Хочу забронювати місце на курсі «Лідерство та команда» (старт 12.01)."
-};
-document.querySelectorAll("[data-link]").forEach(function (a) {
-  var k = a.getAttribute("data-link");
-  a.href = LINKS[k] || (TG + "?text=" + encodeURIComponent(TG_TEXT[k]));
-});
+/* ===== Анкета реєстрації: заявка йде туди ж, куди й заявки з сайту тренінгу у Львові ===== */
+var WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzFDjLUt4A6lGCfwyjh1eEY6gn7m09SsaVTgBjoVwXdTYDaR2Xg_zovRCFWQIuZwa37/exec";
+(function () {
+  var form = document.getElementById("reg"), F = form.elements, msg = document.getElementById("regMsg"), btn = document.getElementById("regBtn");
+  var utm = {}, q = new URLSearchParams(location.search), lastSent = 0;
+  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { var v = q.get(k); if (v) utm[k] = v; });
+  function fmtPhone(v) {
+    var d = v.replace(/\D/g, "");
+    if (d.indexOf("380") === 0) d = d.slice(3); else if (d.indexOf("0") === 0) d = d.slice(1);
+    d = d.slice(0, 9); if (!d) return "";
+    var o = "+380 " + d.slice(0, 2);
+    if (d.length > 2) o += " " + d.slice(2, 5);
+    if (d.length > 5) o += " " + d.slice(5, 7);
+    if (d.length > 7) o += " " + d.slice(7, 9);
+    return o;
+  }
+  F["phone"].addEventListener("input", function () { F["phone"].value = fmtPhone(F["phone"].value); });
+  form.addEventListener("input", function (e) { e.target.classList.remove("bad"); msg.textContent = ""; });
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (F["hp"].value) return;
+    var name = F["name"].value.trim(), phone = F["phone"].value, digits = phone.replace(/\D/g, "");
+    F["name"].classList.toggle("bad", !name); F["phone"].classList.toggle("bad", digits.length !== 12);
+    if (!name || digits.length !== 12) { msg.textContent = "Вкажіть, будь ласка, ім’я та повний номер телефону."; return; }
+    if (lastSent && Date.now() - lastSent < 30000) { msg.textContent = "Заявку вже надіслано. Якщо потрібно щось додати, напишіть у Telegram @oksanavynnytska."; return; }
+    msg.textContent = ""; btn.disabled = true; btn.textContent = "НАДСИЛАЄМО…";
+    var u = Object.keys(utm).map(function (k) { return k + ": " + utm[k]; }).join("\n") || "немає";
+    var text = "Нова заявка: онлайн-курс «Лідерство та команда» (старт 12.01)\n\n" +
+      "Ім’я: " + name + "\nТелефон: " + phone +
+      "\nTelegram / Instagram: " + (F["contact"].value.trim() || "—") +
+      "\nРоль: " + (F["role"].value || "—") +
+      "\nЛюдей у команді: " + (F["team"].value || "—") +
+      "\nЗапит: " + (F["request"].value.trim() || "—") +
+      "\n\nUTM:\n" + u + "\n\n" + new Date().toLocaleString("uk-UA", { timeZone: "Europe/Kyiv" });
+    try {
+      await fetch(WEB_APP_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ text: text }) });
+      lastSent = Date.now();
+      try { window.fbq && window.fbq("track", "Lead"); } catch (er) {}
+      form.hidden = true; document.getElementById("regOk").hidden = false;
+    } catch (er) {
+      msg.textContent = "Не вдалося надіслати. Спробуйте ще раз або напишіть у Telegram @oksanavynnytska.";
+    }
+    btn.disabled = false; btn.textContent = "ЗАРЕЄСТРУВАТИСЯ";
+  });
+})();
 
 /* Таймер до 1 січня 2027, 00:00 за Києвом */
 (function () {
