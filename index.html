@@ -13,8 +13,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <!--
-  ПРИМІТКА: реєстрація безкоштовна — кнопки ведуть у Telegram-бот https://t.me/teamvebinarbot; запис вебінару 650 грн — https://secure.wayforpay.com/button/b9e74ced05035.
+  ПРИМІТКА: реєстрація безкоштовна — кнопки ведуть до форми #registration (ім'я + телефон).
+  Після відправки: подія Meta Pixel «Lead», заявка надсилається на expertbloglviv@gmail.com (FormSubmit),
+  далі людина переходить у Telegram-бот https://t.me/teamvebinarbot?start=site
 -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1167269312364272');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1167269312364272&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
 <style>
   :root{
     --ink:#0A0A0A; --ink-2:#141414; --cream:#F7F2EC; --white:#fff; --muted:#595959;
@@ -176,6 +190,23 @@
   .pay-note{ font-size:13px; color:rgba(255,255,255,.5); margin:14px 0 0; text-align:center; }
   .tg{ margin-top:26px; color:rgba(255,255,255,.65); }
 
+  /* registration form */
+  .reg-form{ display:grid; gap:12px; margin:0; }
+  .reg-form label{ display:grid; gap:6px; font-size:14px; color:rgba(255,255,255,.75); }
+  .reg-form input{ width:100%; font:inherit; font-size:17px; color:#fff; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.22); border-radius:var(--r-sm); padding:14px 16px; outline:none; transition:border-color .2s; }
+  .reg-form input::placeholder{ color:rgba(255,255,255,.35); }
+  .reg-form input:focus{ border-color:var(--accent); }
+  .reg-form input[aria-invalid="true"]{ border-color:#ff5a5a; }
+  .reg-form .btn{ margin-top:6px; border:0; cursor:pointer; font:inherit; }
+  .reg-form .btn[disabled]{ opacity:.6; cursor:wait; }
+  .reg-err{ min-height:18px; margin:0; font-size:13px; color:#ff8a8a; }
+  .consent{ font-size:12px; color:rgba(255,255,255,.45); margin:4px 0 0; text-align:center; }
+  .reg-done{ display:none; text-align:center; }
+  .reg-done h3{ font-family:var(--font-serif); font-weight:400; font-size:34px; color:#fff; margin:0 0 10px; }
+  .reg-done p{ color:rgba(255,255,255,.8); margin:0 0 20px; }
+  .price-card.is-done .reg-form{ display:none; }
+  .price-card.is-done .reg-done{ display:block; }
+
   footer{ background:var(--ink); color:rgba(255,255,255,.55); border-top:1px solid rgba(255,255,255,.08); padding:36px 0 100px; font-size:14px; }
   footer .wrap{ display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; }
   footer img{ height:36px; width:auto; }
@@ -197,7 +228,7 @@
   <div class="wrap">
     <a href="#top"><img src="logo-black-bg.png" alt="Оксана Винницька · Business Coach"></a>
     <nav><a href="#program">Програма</a><a href="#for-whom">Для кого</a><a href="#speaker">Спікерка</a><a href="#reviews">Відгуки</a><a href="#faq">FAQ</a></nav>
-    <a class="btn" href="https://t.me/teamvebinarbot">Зареєструватися</a>
+    <a class="btn" href="#registration">Зареєструватися</a>
   </div>
 </header>
 
@@ -214,7 +245,7 @@
         <div class="fact"><small>Участь</small><b>Безкоштовно</b></div>
       </div>
       <div class="hero-cta">
-        <a class="btn" href="https://t.me/teamvebinarbot">Зареєструватися безкоштовно →</a>
+        <a class="btn" href="#registration">Зареєструватися безкоштовно →</a>
         <span class="seats"><span class="dot"></span>Живий ефір · місця обмежені</span>
       </div>
     </div>
@@ -279,7 +310,7 @@
         <ul><li>Як розвивати самостійність співробітників</li><li>Як не забирати відповідальність у команди</li><li>Коучингові запитання для управлінця</li><li>Культура відповідальності</li></ul>
       </div>
     </div>
-    <div class="center"><a class="btn" href="https://t.me/teamvebinarbot">Зареєструватися безкоштовно →</a></div>
+    <div class="center"><a class="btn" href="#registration">Зареєструватися безкоштовно →</a></div>
   </div>
 </section>
 
@@ -363,9 +394,8 @@
       <details><summary>Чи буде корисним керівнику з досвідом?</summary><p>Так. Вебінар допоможе подивитися на свою модель управління збоку й знайти точки росту, які не видно зсередини.</p></details>
       <details><summary>Чи потрібна попередня підготовка?</summary><p>Ні. Достатньо мати команду або досвід управління людьми. Візьміть блокнот: буде практика.</p></details>
       <details><summary>Чи будуть практичні інструменти?</summary><p>Так: коучингові запитання, тести та діагностика команди, які можна застосувати одразу.</p></details>
-      <details><summary>Чи буде запис вебінару?</summary><p>Так. Участь у прямому ефірі безкоштовна, а запис вебінару можна придбати за 650 грн — зручно, якщо не встигаєте наживо або хочете переглянути ще раз.</p></details>
       <details><summary>Як отримати бонусні матеріали?</summary><p>Поділіться інформацією про вебінар у своїх сторіс, позначте профіль @vynnytska.oksana і надішліть скрін у Telegram-бот — бонусні тести прийдуть вам у відповідь.</p></details>
-      <details><summary>Як зареєструватися?</summary><p>Натисніть «Зареєструватися безкоштовно» — відкриється Telegram-бот. Натисніть у ньому «✅ Зареєструватися безкоштовно» і приєднайтеся до каналу учасників: туди перед стартом надійде посилання на Zoom.</p></details>
+      <details><summary>Як зареєструватися?</summary><p>Заповніть коротку форму (ім’я та телефон) і натисніть «Зареєструватися безкоштовно». Після цього відкриється Telegram-бот: натисніть у ньому «Start» і приєднайтеся до каналу учасників — туди перед стартом надійде посилання на Zoom.</p></details>
     </div>
   </div>
 </section>
@@ -378,9 +408,24 @@
     <div class="price-card">
       <div class="when">8 січня · 18:30 · Zoom · до 3 годин</div>
       <div class="price"><b style="font-size:clamp(44px,7vw,68px)">Безкоштовно</b></div>
-      <ul><li>Практичний вебінар у Zoom, до 3 годин</li><li>3 бонуси за сторіс з позначкою @vynnytska.oksana</li><li>Запис вебінару — окремо, 650 грн</li></ul>
-      <a class="btn btn--block" href="https://t.me/teamvebinarbot" target="_blank" rel="noopener">Зареєструватися безкоштовно →</a>
-      <p class="pay-note">Реєстрація через Telegram-бот · <a href="https://secure.wayforpay.com/button/b9e74ced05035" target="_blank" rel="noopener" style="color:var(--accent)">Придбати запис вебінару — 650 грн</a></p>
+      <ul><li>Практичний вебінар у Zoom, до 3 годин</li><li>Живий ефір: можна поставити свої запитання</li><li>3 бонуси за сторіс з позначкою @vynnytska.oksana</li></ul>
+      <form class="reg-form" id="reg-form" novalidate>
+        <label>Ваше ім’я
+          <input type="text" name="name" id="reg-name" autocomplete="name" placeholder="Наприклад, Олена" required>
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" id="reg-phone" autocomplete="tel" inputmode="tel" placeholder="+380 __ ___ __ __" required>
+        </label>
+        <p class="reg-err" id="reg-err" role="alert"></p>
+        <button class="btn btn--block" type="submit" id="reg-btn">Зареєструватися безкоштовно →</button>
+        <p class="consent">Натискаючи кнопку, ви погоджуєтеся на обробку даних для участі у вебінарі.</p>
+      </form>
+      <div class="reg-done" id="reg-done" aria-live="polite">
+        <h3>Ви зареєстровані!</h3>
+        <p>Останній крок — відкрийте Telegram-бот і натисніть «Start». Там будуть посилання на Zoom і нагадування.</p>
+        <a class="btn btn--block" id="reg-tg" href="https://t.me/teamvebinarbot?start=site" target="_blank" rel="noopener">Відкрити Telegram-бот →</a>
+      </div>
+      <p class="pay-note">Після реєстрації відкриється Telegram-бот з посиланням на Zoom</p>
     </div>
     <p class="tg">Питання щодо участі: у Telegram <a href="https://t.me/oksanavynnytska">@oksanavynnytska</a></p>
   </div>
@@ -394,7 +439,7 @@
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="https://t.me/teamvebinarbot">Зареєструватися безкоштовно →</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#registration">Зареєструватися безкоштовно →</a></div>
 
 <script>
 (function(){
@@ -406,6 +451,59 @@
   var st=document.getElementById('sticky'), hero=document.getElementById('top'), fin=document.getElementById('registration');
   function upd(){ var h=hero.getBoundingClientRect().bottom<0, f=fin.getBoundingClientRect().top<window.innerHeight; st.classList.toggle('show', h&&!f); }
   window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+
+/* Registration form: Lead event + email notification + Telegram bot */
+(function(){
+  var form=document.getElementById('reg-form'); if(!form) return;
+  var nameEl=document.getElementById('reg-name'), phoneEl=document.getElementById('reg-phone'),
+      err=document.getElementById('reg-err'), btn=document.getElementById('reg-btn'),
+      card=form.closest('.price-card'), tg=document.getElementById('reg-tg');
+  var params=new URLSearchParams(location.search);
+  var src=(params.get('utm_content')||params.get('utm_source')||'site').replace(/[^A-Za-z0-9_-]/g,'').slice(0,30)||'site';
+  var botUrl='https://t.me/teamvebinarbot?start='+src;
+  tg.href=botUrl;
+
+  function digits(v){ return (v||'').replace(/\D/g,''); }
+  function normPhone(v){
+    var d=digits(v);
+    if(d.length===10 && d.charAt(0)==='0') d='38'+d;          // 0XXXXXXXXX → 380XXXXXXXXX
+    if(d.length===9) d='380'+d;                                // XXXXXXXXX  → 380XXXXXXXXX
+    return d;
+  }
+  function fail(el,msg){ el.setAttribute('aria-invalid','true'); err.textContent=msg; el.focus(); }
+
+  [nameEl,phoneEl].forEach(function(el){ el.addEventListener('input',function(){ el.removeAttribute('aria-invalid'); err.textContent=''; }); });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=nameEl.value.trim(), phone=normPhone(phoneEl.value);
+    if(name.length<2) return fail(nameEl,'Вкажіть, будь ласка, ваше ім’я');
+    if(phone.length<11 || phone.length>13) return fail(phoneEl,'Перевірте номер телефону (наприклад, +380 67 123 45 67)');
+
+    btn.disabled=true; btn.textContent='Реєструємо…';
+
+    if(window.fbq) fbq('track','Lead',{content_name:'webinar_komanda_0801'});
+
+    var done=false;
+    function finish(){
+      if(done) return; done=true;
+      card.classList.add('is-done');
+      setTimeout(function(){ window.location.href=botUrl; },1200);
+    }
+
+    fetch('https://formsubmit.co/ajax/expertbloglviv@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _subject:'Нова реєстрація: вебінар «Команда, яка дає результат» 08.01',
+        _template:'table', _captcha:'false',
+        'Ім’я':name, 'Телефон':'+'+phone, 'Джерело':src,
+        'Сторінка':location.href
+      })
+    }).catch(function(){}).then(finish);
+    setTimeout(finish,4000); // не тримати людину, якщо сервіс відповідає повільно
+  });
 })();
 </script>
 </body>
